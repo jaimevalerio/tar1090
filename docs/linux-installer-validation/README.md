@@ -15,15 +15,15 @@ an initial interface installation and a reinstall with existing configuration.
 
 | Check | Result |
 | --- | --- |
-| First installation | Exit 0; [log](install-first.log) |
-| Reinstallation | Exit 0; [log](install-repeat.log) |
-| Existing config.js and upintheair.json | SHA-256 checks unchanged; [log](preservation.log) |
+| First installation | Exit 0; [log](install-first.txt) |
+| Reinstallation | Exit 0; [log](install-repeat.txt) |
+| Existing config.js and upintheair.json | SHA-256 checks unchanged; [log](preservation.txt) |
 | lighttpd configuration | `lighttpd -tt` exited 0 after both runs |
 | systemd unit files | Generated, enabled offline, and `systemd-analyze verify` exited 0 |
 | Installed files and HTTP | All 34 referenced assets/data endpoints returned HTTP 200 |
 | Cache hashes | Every cachebust.list entry matched its source MD5 and index reference |
 | Database asset | Downloaded upstream revision `f12b50a27c8b4e852ebb08420e127335d50a6557`; ranges.js loaded |
-| Linux regression tests | Five passed; [log](node-tests.log) |
+| Linux regression tests | Five passed; [log](node-tests.txt) |
 | Installed browser interface | Fresh Classic default, Modern opt-in/persistence, Classic restoration and sidebar controls passed; no console errors |
 
 The HTTP checks included the hashed Modern scripts, CSS and SVG atlas, the original

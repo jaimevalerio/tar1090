@@ -1,0 +1,2 @@
+/usr/local/share/tar1090/html/config.js: OK
+/usr/local/share/tar1090/html/upintheair.json: OK

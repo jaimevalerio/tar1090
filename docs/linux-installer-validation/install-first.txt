@@ -1,0 +1,10 @@
+3955 (process ID) old priority 0, new priority 10
+./install.sh: line 121: cd: /usr/local/share/tar1090/git-db: No such file or directory
+Cloning into '/usr/local/share/tar1090/git-db'...
+Created symlink /etc/systemd/system/default.target.wants/tar1090.service → /lib/systemd/system/tar1090.service.
+Restarting tar1090 ...
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to bus: Host is down
+--------------
+--------------
+All done! Webinterface available at http://172.17.0.2/tar1090

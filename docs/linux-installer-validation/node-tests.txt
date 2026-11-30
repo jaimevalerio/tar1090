@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: Classic is the default and Modern requires a saved choice or explicit URL
+ok 1 - Classic is the default and Modern requires a saved choice or explicit URL
+  ---
+  duration_ms: 1.9828
+  ...
+# Subtest: Modern preserves native text in every label mode, including emergency and fallback fields
+ok 2 - Modern preserves native text in every label mode, including emergency and fallback fields
+  ---
+  duration_ms: 72.955744
+  ...
+# Subtest: Modern uses outlined text without boxes across selection states; Classic is restored exactly
+ok 3 - Modern uses outlined text without boxes across selection states; Classic is restored exactly
+  ---
+  duration_ms: 4.194836
+  ...
+# Subtest: preview requires an explicit receiver and proxies its discovered database
+ok 4 - preview requires an explicit receiver and proxies its discovered database
+  ---
+  duration_ms: 1113.805659
+  ...
+# Subtest: release resolves index assets and worker URLs without relying on an old deployment
+ok 5 - release resolves index assets and worker URLs without relying on an old deployment
+  ---
+  duration_ms: 1141.941417
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1771.002327
