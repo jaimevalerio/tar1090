@@ -61,7 +61,21 @@
 .modern-interface #planesTable td { padding:8px 7px; }
 .modern-interface #planesTable .aircraft_table_header { background:#e7eef6; color:#4b637b; box-shadow:none; }
 .modern-interface #planesTable .aircraft_table_header td { font-size:12px; font-weight:650; padding:10px 7px; }
-.modern-interface #planesTable tr[id]:hover { outline:2px solid #4a8ec4; outline-offset:-2px; }
+.modern-interface #planesTable tbody tr[data-source]:not([data-emergency="true"]) { background:color-mix(in srgb,var(--row-source-color) 72%,var(--BGCOLOR1)) !important; }
+.modern-interface #planesTable tbody tr[data-source]:nth-child(even):not([data-emergency="true"]) { background:color-mix(in srgb,var(--row-source-color) 58%,var(--BGCOLOR1)) !important; }
+.modern-interface #planesTable tbody tr[data-selected="true"]:not([data-emergency="true"]) { background:color-mix(in srgb,var(--row-source-color) 88%,var(--ACCENT)) !important; }
+.modern-interface #planesTable tbody tr { outline-offset:-2px; }
+.modern-interface #planesTable tbody tr:hover { outline:1px solid #4a8ec4; }
+.modern-interface #planesTable tbody tr[data-selected="true"] { outline:2px solid #3d8dcb; }
+.modern-interface #planesTable tbody td { border-bottom:1px solid color-mix(in srgb,var(--row-source-color) 55%,var(--BGCOLOR1)); }
+.modern-interface #planesTable tbody tr[data-emergency="true"] td { border-bottom-color:transparent; }
+.modern-interface #planesTable tbody td:first-child { box-shadow:inset 3px 0 var(--row-source-color); padding-left:9px; }
+.modern-interface #planesTable tbody tr[data-emergency="true"] td:first-child { box-shadow:none; }
+.modern-interface #planesTable td { white-space:nowrap; }
+.modern-interface #planesTable td:is([data-column="altitude"],[data-column="speed"],[data-column="vert_rate"],[data-column="sitedist"],[data-column="track"],[data-column="msgs"],[data-column="seen"],[data-column="rssi"],[data-column="lat"],[data-column="lon"],[data-column="wd"],[data-column="ws"]) { text-align:right; }
+.modern-interface #planesTable tbody td:not([data-column="flag"]):empty::before { content:'—'; opacity:.65; }
+.modern-interface #planesTable thead td[aria-sort="ascending"]::after { content:' ▴'; color:var(--TXTCOLOR1); }
+.modern-interface #planesTable thead td[aria-sort="descending"]::after { content:' ▾'; color:var(--TXTCOLOR1); }
 .modern-interface #planesTable td:first-child { border-radius:5px 0 0 5px; }
 .modern-interface #planesTable td:last-child { border-radius:0 5px 5px 0; }
 .modern-interface #header_side { top:14px; right:12px; width:44px; max-height:calc(100% - 75px); overflow-y:auto; scrollbar-width:none; border-radius:10px; background:#f8fafcf5; padding:4px; box-shadow:0 3px 15px #10273b26; }

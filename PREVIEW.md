@@ -16,7 +16,8 @@ upstream map/list switching behavior. The hamburger opens the main menu; sliders
 still open display settings. All replacement control icons are original inline SVGs.
 
 The implementation adds `html/modern.css`, `html/modern.js`, and two references in
-`html/index.html`. Existing map, aircraft, polling, and receiver code is unchanged.
+`html/index.html`. The aircraft table adds presentation metadata in `html/script.js`;
+existing map, aircraft, polling, sorting, and receiver behavior is retained.
 The top appearance/review bar remains in Classic so switching back is always possible.
 Modern overrides are scoped to `.modern-interface`; source-specific table colors
 and emergency squawk highlights remain under upstream control.
@@ -46,3 +47,20 @@ tiles/styles require internet access and retain provider attribution. Aircraft i
 are unchanged.
 
 The pre-comparison review checkpoint is commit `109c873`.
+
+## Modern aircraft table
+
+Source colors retain their meaning (including Mode-S purple and MLAT tan), with
+subtle alternating tints and source-colored leading edges. Selection adds a stronger
+tint and an outline; hover uses a thinner outline. Native special-squawk backgrounds
+take precedence over row tinting, including selected emergency rows. Light/Dark
+uses the existing native source palettes. All enabled columns and original cell
+values remain present, with numeric alignment, sort-direction cues, and a visual
+dash for empty cells (valid zeros remain unchanged). Horizontal scrolling and the
+existing column controls remain available. Classic uses the original styling.
+
+Verified live sorting in both directions, all enabled column/cell counts, selection
+in both themes, and no browser console errors. A separate temporary synthetic CSS
+sample verified purple/tan distinctions, selection, red 7500/7600/7700 overrides in
+both themes, and unchanged Classic row colors. The sample was removed afterward;
+no live observations were injected or changed.

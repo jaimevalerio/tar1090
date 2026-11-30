@@ -4338,7 +4338,7 @@ function refreshFeatures() {
         table += '  <tr>';
         for (let i in activeCols) {
             let col = activeCols[i];
-            table += '<td id="' + col.id + '" onclick="TAR.planeMan.cols.' + col.id + '.sort();"' + col.hStyle + '>'+ col.header() +'</td>';
+            table += '<td id="' + col.id + '" data-column="' + col.id + '" onclick="TAR.planeMan.cols.' + col.id + '.sort();"' + col.hStyle + '>'+ col.header() +'</td>';
         }
         table += '  </tr>';
         table += '</thead>';
@@ -4351,7 +4351,7 @@ function refreshFeatures() {
         let template = ''
         for (let i in activeCols) {
             let col = activeCols[i];
-            template += col.td;
+            template += col.td.replace('<td', '<td data-column="' + col.id + '"');
             template += '</td>';
         }
         planeRowTemplate.innerHTML = template;
@@ -4378,6 +4378,11 @@ function refreshFeatures() {
         if (initializing) {
             planeMan.redraw();
             initializing = false;
+        }
+
+        for (const header of htmlTable.querySelectorAll('thead td')) {
+            const sorted = header.dataset.column === planeMan.sortId;
+            header.setAttribute('aria-sort', sorted ? (planeMan.sortAscending ? 'ascending' : 'descending') : 'none');
         }
 
         const atime = false;
@@ -4442,6 +4447,12 @@ function refreshFeatures() {
                 plane.refreshTR = 0;
             }
 
+            // Presentation metadata; native source, selection, and special-color rules stay authoritative.
+            plane.tr.dataset.source = plane.dataSource || 'unknown';
+            plane.tr.dataset.selected = String(Boolean(plane.selected));
+            plane.tr.dataset.emergency = String(plane.squawk in tableColors.special);
+            plane.tr.setAttribute('aria-selected', String(Boolean(plane.selected)));
+
             if (now - plane.refreshTR > 5 || plane.selected != plane.selectCache) {
                 plane.refreshTR = now;
                 let colors = tableColors.unselected;
@@ -4478,6 +4489,7 @@ function refreshFeatures() {
                     }
                 }
             }
+            plane.tr.style.setProperty('--row-source-color', (tableColors.unselected[plane.dataSource] || '#dcdcdc'));
         }
         ctime && console.timeEnd("modTRs");
 
