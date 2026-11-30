@@ -26,6 +26,13 @@ No PR, production installation, or remote push has been performed.
 
 ## Map appearance
 
+Interface appearance also contains a Modern-only Light / Dark theme choice. It
+uses tar1090's existing browser-local `darkMode` preference, so panels, toolbars,
+settings, detail/mouseover cards, and native aircraft-table palettes follow one
+setting. The old Dark Mode checkbox is hidden in Modern to avoid duplicate controls;
+Classic keeps the original checkbox and synchronizes with the same preference.
+Changing the interface theme does not change the basemap or map dimming.
+
 In Modern, open Display settings from the hamburger menu or sliders control.
 Under Interface appearance, use Map appearance to select Standard (OpenStreetMap),
 Positron, or Dark. Dim map is an independent checkbox. The floating

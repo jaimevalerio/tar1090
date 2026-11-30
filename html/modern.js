@@ -63,6 +63,7 @@
         root.classList.toggle('modern-interface', next === 'modern');
         root.dataset.interface = next;
         comparison.hidden = next !== 'modern';
+        themeSection.hidden = next !== 'modern';
         switches.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.interface === next)));
         if (remember) {
             try { localStorage.setItem(key, next); } catch (_) { /* Still usable without storage. */ }
@@ -145,6 +146,25 @@
     settings.innerHTML = '<strong>Interface appearance</strong><p>Choose Classic or Modern using the switch at the top of the page. Your choice is remembered in this browser.</p>';
     document.getElementById('settings_infoblock').prepend(settings);
 
+    const themeSection = document.createElement('section');
+    themeSection.id = 'interface-theme';
+    themeSection.setAttribute('aria-label', 'Interface theme');
+    themeSection.innerHTML = '<h2 class="basemap-caption">Theme</h2><div class="theme-options" role="group" aria-label="Interface theme"><button type="button" data-theme-choice="light" aria-pressed="false" disabled>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false" disabled>Dark</button></div><p class="theme-description">Panels and aircraft table. Basemap is separate.</p>';
+    settings.append(themeSection);
+    function syncTheme(state) {
+        const theme = state ? 'dark' : 'light';
+        root.dataset.theme = theme;
+        themeSection.querySelectorAll('[data-theme-choice]').forEach(button => {
+            button.disabled = false;
+            button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme));
+        });
+    }
+    themeSection.addEventListener('click', event => {
+        const button = event.target.closest('[data-theme-choice]');
+        if (!button || !toggles.darkMode || !loadFinished) return;
+        toggles.darkMode.toggle(button.dataset.themeChoice === 'dark');
+    });
+
     const comparison = document.createElement('section');
     comparison.id = 'basemap-comparison';
     comparison.setAttribute('aria-label', 'Map appearance');
@@ -171,6 +191,16 @@
             return;
         }
         syncMapButtons();
+        // Use the native saved preference and table palettes as the single theme source.
+        const nativeDarkMode = toggles.darkMode;
+        const originalSetState = nativeDarkMode.setState;
+        nativeDarkMode.setState = function(state) {
+            const result = originalSetState.call(this, state);
+            if (result !== false) syncTheme(state);
+            return result;
+        };
+        document.getElementById('darkMode_cb').parentElement.classList.add('legacy-darkmode-option');
+        syncTheme(nativeDarkMode.state);
         ol.control.LayerSwitcher.forEachRecursive(layers_group, layer => {
             if (layer.get('type') === 'base') layer.on('change:visible', () => {
                 if (layer.getVisible()) syncMapButtons();

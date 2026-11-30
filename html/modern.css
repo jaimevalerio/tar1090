@@ -25,6 +25,14 @@
 #layout_container .modern-icon { display:none; }
 .appearance-setting { padding:8px 0 18px; max-width:400px; font:14px/1.5 system-ui,sans-serif; }
 .appearance-setting p { margin:6px 0 0; }
+#interface-theme { margin-top:16px; padding-top:14px; border-top:1px solid #dce5ef; }
+#interface-theme[hidden] { display:none; }
+.theme-options { display:flex; gap:4px; }
+.theme-options button { flex:1; background:#e9eff6; color:#37536f; border:1px solid transparent; border-radius:6px; padding:8px; cursor:pointer; font:500 13px system-ui,sans-serif; }
+.theme-options button[aria-pressed="true"] { background:#245f93; color:#fff; }
+.theme-options button:disabled { opacity:.5; cursor:wait; }
+.theme-description { color:#60748a; font-size:12px; }
+.modern-interface .legacy-darkmode-option { display:none; }
 #basemap-comparison { padding:14px 0 5px; margin:16px 0 0; border-top:1px solid #dce5ef; border-bottom:1px solid #dce5ef; font:13px/1.4 system-ui,sans-serif; }
 #basemap-comparison[hidden] { display:none; }
 .basemap-caption { color:#37536f; font-size:14px; font-weight:650; margin:0 0 10px; }
@@ -122,6 +130,73 @@
 .modern-interface .legendTitle { border-radius:4px; padding:2px 6px; }
 .modern-interface .sectionTitle { border-radius:5px; background:#254d70; }
 .modern-interface #altitude_chart_button { background-image:none; background-color:#f8fafc; color:#315976; border:1px solid #cbd8e6; border-radius:6px; min-width:28px; min-height:28px; }
+
+/* The native dark-mode preference also selects the matching aircraft table palette. */
+.modern-interface[data-theme="dark"] { color-scheme:dark; --BGCOLOR1:#172638 !important; --BGCOLOR2:#223449 !important; --ACCENT:#397fb6 !important; --TXTCOLOR1:#8fcaff !important; --TXTCOLOR3:#adc0d5 !important; }
+.modern-interface[data-theme="dark"] body,
+.modern-interface[data-theme="dark"] #sidebar_container,
+.modern-interface[data-theme="dark"] #interface-menu { background:#172638; color:#e2ebf5; }
+.modern-interface[data-theme="dark"] #header_side,
+.modern-interface[data-theme="dark"] #header_top { background:#172638f5; }
+.modern-interface[data-theme="dark"] #interface-menu p,
+.modern-interface[data-theme="dark"] .theme-description,
+.modern-interface[data-theme="dark"] .infoBlockTitleText,
+.modern-interface[data-theme="dark"] .infoHeading,
+.modern-interface[data-theme="dark"] #basemap-status { color:#adc0d5; }
+.modern-interface[data-theme="dark"] .infoData,
+.modern-interface[data-theme="dark"] .settingsText,
+.modern-interface[data-theme="dark"] .basemap-caption,
+.modern-interface[data-theme="dark"] #dump1090_total_ac,
+.modern-interface[data-theme="dark"] #dump1090_message_rate,
+.modern-interface[data-theme="dark"] .ui-tabs .ui-tabs-panel { color:#e2ebf5; }
+.modern-interface[data-theme="dark"] .infoblock_heading a,
+.modern-interface[data-theme="dark"] #interface-menu a,
+.modern-interface[data-theme="dark"] #interface-menu button { color:#8fcaff; }
+.modern-interface[data-theme="dark"] #header_side .button,
+.modern-interface[data-theme="dark"] #header_top .button,
+.modern-interface[data-theme="dark"] .svgButton,
+.modern-interface[data-theme="dark"] .sidebar_button { background:#172638; color:#c4d7eb; }
+.modern-interface[data-theme="dark"] .layer-switcher > button,
+.modern-interface[data-theme="dark"] .ol-zoom,
+.modern-interface[data-theme="dark"] .ol-zoom button { background:#172638 !important; color:#c4d7eb !important; }
+.modern-interface[data-theme="dark"] #header_side .button:hover,
+.modern-interface[data-theme="dark"] #header_top .button:hover,
+.modern-interface[data-theme="dark"] .svgButton:hover,
+.modern-interface[data-theme="dark"] .sidebar_button:hover,
+.modern-interface[data-theme="dark"] #interface-menu button:hover,
+.modern-interface[data-theme="dark"] #interface-menu a:hover { background:#263e58; }
+.modern-interface[data-theme="dark"] #header_side .activeButton,
+.modern-interface[data-theme="dark"] #header_top .activeButton { background:#294d72; color:#b9ddff; box-shadow:inset 0 0 0 1px #4b759e; }
+.modern-interface[data-theme="dark"] #planesTable .aircraft_table_header,
+.modern-interface[data-theme="dark"] .ui-tabs .ui-tabs-nav,
+.modern-interface[data-theme="dark"] .theme-options button,
+.modern-interface[data-theme="dark"] #basemap-comparison .basemap-options button { background:#223449; color:#c4d7eb; }
+.modern-interface[data-theme="dark"] .theme-options button[aria-pressed="true"],
+.modern-interface[data-theme="dark"] #basemap-comparison .basemap-options button[aria-pressed="true"] { background:#326b9c; color:#fff; }
+.modern-interface[data-theme="dark"] .ui-tabs .ui-tabs-nav li.ui-tabs-active { background:#35516f; }
+.modern-interface[data-theme="dark"] .ui-tabs .ui-tabs-nav li a { color:#d4e4f5; }
+.modern-interface[data-theme="dark"] input,
+.modern-interface[data-theme="dark"] select,
+.modern-interface[data-theme="dark"] .formButton,
+.modern-interface[data-theme="dark"] .greyButton,
+.modern-interface[data-theme="dark"] #infoblock-container button { background:#101e2f; color:#e2ebf5; border-color:#3a5069; }
+.modern-interface[data-theme="dark"] .formButton:hover { background:#263e58; }
+.modern-interface[data-theme="dark"] #sidebar_container,
+.modern-interface[data-theme="dark"] #sidebar-table > table,
+.modern-interface[data-theme="dark"] #selected_infoblock,
+.modern-interface[data-theme="dark"] #highlighted_infoblock,
+.modern-interface[data-theme="dark"] .infoBlockSection,
+.modern-interface[data-theme="dark"] #infoblock-container .modern-detail-row,
+.modern-interface[data-theme="dark"] #highlighted_infoblock .infoBlockSection > div:has(> .infoData),
+.modern-interface[data-theme="dark"] #settings_infoblock,
+.modern-interface[data-theme="dark"] #interface-menu,
+.modern-interface[data-theme="dark"] #interface-theme,
+.modern-interface[data-theme="dark"] #basemap-comparison,
+.modern-interface[data-theme="dark"] .buttonSpacer { border-color:#344b64; }
+.modern-interface .settingsCloseBox,.modern-interface .infoblockCloseBox { filter:none !important; }
+.modern-interface[data-theme="dark"] .settingsCloseBox,
+.modern-interface[data-theme="dark"] .infoblockCloseBox { color:#adc0d5; }
+.modern-interface[data-theme="dark"] #altitude_chart_button { background:#172638; color:#c4d7eb; border-color:#344b64; }
 @media (max-width:760px) {
     #interface-bar { height:58px; padding:0 12px; }
     #layout_container { height:calc(100% - 58px); }
