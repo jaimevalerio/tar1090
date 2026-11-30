@@ -26,13 +26,14 @@ No PR, production installation, or remote push has been performed.
 
 ## Map appearance
 
-In Modern, open the hamburger menu and use Map appearance to select Standard
-(OpenStreetMap), Positron, or Dark. Dim map is an independent checkbox. The floating
+In Modern, open Display settings from the hamburger menu or sliders control.
+Under Interface appearance, use Map appearance to select Standard (OpenStreetMap),
+Positron, or Dark. Dim map is an independent checkbox. The floating
 comparison panel has been removed. Classic hides the Map appearance section and
 retains the upstream layers control. Changing interface appearance preserves the
 current basemap, camera, and aircraft selection.
 
-The menu uses tar1090's existing layers and browser-local map preferences and stays
+The settings section uses tar1090's existing layers and browser-local map preferences and stays
 in sync with the original layers control. No Pi configuration is written. OpenFreeMap
 tiles/styles require internet access and retain provider attribution. Aircraft icons
 are unchanged.

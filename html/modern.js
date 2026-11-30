@@ -80,7 +80,6 @@
     menuButton.addEventListener('click', () => {
         menu.hidden = !menu.hidden;
         menuButton.setAttribute('aria-expanded', String(!menu.hidden));
-        if (!menu.hidden) syncMapButtons();
     });
     document.addEventListener('click', event => { if (!bar.contains(event.target)) closeMenu(); });
     document.addEventListener('keydown', event => {
@@ -150,7 +149,7 @@
     comparison.id = 'basemap-comparison';
     comparison.setAttribute('aria-label', 'Map appearance');
     comparison.innerHTML = '<h2 class="basemap-caption">Map appearance</h2><div class="basemap-options" role="group" aria-label="Basemap"><button type="button" data-basemap="osm" aria-pressed="false" disabled>Standard</button><button type="button" data-basemap="OpenFreeMapPositron" aria-pressed="false" disabled>Positron</button><button type="button" data-basemap="OpenFreeMapDark" aria-pressed="false" disabled>Dark</button></div><label class="map-dim-option"><input id="menu-map-dim" type="checkbox" disabled> Dim map</label><p id="basemap-status" aria-live="polite">Loading map controls…</p>';
-    document.getElementById('interface-settings').before(comparison);
+    settings.append(comparison);
     const dimInput = comparison.querySelector('#menu-map-dim');
     function syncMapButtons() {
         if (!layers_group || !loadFinished) return;
@@ -179,6 +178,7 @@
         });
     }
     connectComparison();
+    document.getElementById('settingsCog').addEventListener('click', syncMapButtons);
     dimInput.addEventListener('change', () => {
         if (loadFinished && toggles.MapDim.state !== dimInput.checked) toggles.MapDim.toggle();
         syncMapButtons();
