@@ -1,4 +1,9 @@
 /* Optional presentation layer. No changes to receiver, map, or aircraft logic. */
+function modernInterfacePreference(saved, requested) {
+    if (requested === 'classic' || requested === 'modern') return requested;
+    return saved === 'modern' ? 'modern' : 'classic';
+}
+
 (() => {
     'use strict';
     const key = 'tar1090.interface';
@@ -26,12 +31,10 @@
     };
     const svg = name => `<svg class="modern-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[name]}</svg>`;
     const root = document.documentElement;
-    const isPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-    let saved = isPreview ? 'classic' : 'modern';
-    try { saved = localStorage.getItem(key) || saved; } catch (_) { /* Private browsing. */ }
+    let saved = null;
+    try { saved = localStorage.getItem(key); } catch (_) { /* Private browsing. */ }
     const requested = new URLSearchParams(location.search).get('interface');
-    let mode = ['classic', 'modern'].includes(requested) ? requested : saved;
-    if (!['classic', 'modern'].includes(mode)) mode = isPreview ? 'classic' : 'modern';
+    let mode = modernInterfacePreference(saved, requested);
 
     const appearanceSwitch = document.createElement('div');
     appearanceSwitch.className = 'interface-switch';
@@ -158,7 +161,6 @@
     settings.className = 'appearance-setting';
     settings.innerHTML = '<strong>Interface appearance</strong><p>Choose your interface. Your choice is remembered in this browser.</p>';
     settings.append(appearanceSwitch);
-    if (isPreview) settings.insertAdjacentHTML('beforeend', '<p class="theme-description">Local preview</p>');
     document.getElementById('settings_infoblock').prepend(settings);
 
     const themeSection = document.createElement('section');

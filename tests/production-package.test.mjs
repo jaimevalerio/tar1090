@@ -12,10 +12,10 @@ test('release resolves index assets and worker URLs without relying on an old de
     const temporary = fs.mkdtempSync(path.join(os.tmpdir(),'tar1090-package-'));
     try {
         const out = path.join(temporary,'release');
-        const build = run('db-f12b50a',out);
+        const build = run('db-test123',out);
         assert.equal(build.status,0,build.stderr);
         const index = fs.readFileSync(path.join(out,'index.html'),'utf8');
-        assert.match(index,/databaseFolder = "db-f12b50a"/);
+        assert.match(index,/databaseFolder = "db-test123"/);
         assert.equal(fs.existsSync(path.join(out,'config.js')),false,'retain installed configuration');
         assert.equal(fs.existsSync(path.join(out,'aircraft-icons-preview.html')),false,'omit review gallery');
         const assets = [...index.matchAll(/(?:src|href)="([^"#]+)"/g)].map(match=>match[1]);
@@ -32,7 +32,7 @@ test('release resolves index assets and worker URLs without relying on an old de
         const atlas = index.match(/let modernSpriteSrc = '([^']+)'/)[1];
         assert.match(atlas,/modern-aircraft_[a-f0-9]{32}\.svg$/);
         assert.ok(fs.existsSync(path.join(out,atlas)));
-        assert.notEqual(run('db-f12b50a',out).status,0,'refuse to mix two builds');
+        assert.notEqual(run('db-test123',out).status,0,'refuse to mix two builds');
         assert.equal(fs.readFileSync(path.join(out,'index.html'),'utf8'),index);
         assert.notEqual(run('../invalid',path.join(temporary,'invalid')).status,0);
         assert.equal(fs.existsSync(path.join(temporary,'invalid')),false);

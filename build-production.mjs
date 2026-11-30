@@ -1,4 +1,4 @@
-// Package static assets only. Preserve the Pi's config, database, history and services.
+// Package static assets only. Preserve the installed site's configuration and data.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';

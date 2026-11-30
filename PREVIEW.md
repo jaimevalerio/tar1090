@@ -1,111 +1,85 @@
-# Modern interface preview
+# Modern interface development and preview
 
-## Aircraft label review
+Classic is the default on every host. Modern is enabled explicitly through
+Display settings -> Interface appearance, or with `?interface=modern` in the URL.
+A saved browser choice is honored; switching back restores Classic styling.
+The existing settings gear remains available in Classic. Modern uses a hamburger
+in the same toolbar position. There is no separate top banner.
 
-The reviewed aircraft-label changes add Modern aircraft map
-labels and track extensions with a medium-weight system font and clearer line
-spacing. White text and a dark outline remain consistent across interface themes
-and basemaps. There are no label boxes, backgrounds or borders.
-The native label formatter and visibility rules remain in use, so all enabled
-fields, routes, units, arrows, missing-value indicators and ATC warnings are kept.
-This does not introduce decluttering or hide overlapping labels in busy traffic.
+## Behavior
 
-Review at <http://127.0.0.1:5190/?interface=modern&enableLabels&extendedLabels=2>.
-Theme remains independent of the basemap. Classic restores the original label
-font, fill, outline, background, padding and offsets. Track extensions use the
-same Modern font, retaining native timestamps, speed/altitude fields and special
-start/end leg colors. Switching interface rebuilds existing track labels too.
-The approved label styling is included in the production release and draft PR.
+- Light/Dark panels, table and controls share the native dark-mode preference.
+- Standard, Positron and Dark basemaps are independent of the interface theme.
+  The map controls reuse existing layers, attribution and browser preferences.
+- Aircraft table columns, source colors, selection and emergency highlights remain
+  visible. Empty cells have a visual dash; valid zero values are preserved.
+- Modern aircraft silhouettes retain native type mappings, dimensions, headings
+  and altitude colors. Specialist symbols retain their original artwork.
+- Aircraft and track-extension labels share a medium-weight system font with
+  white text and a dark outline. No label boxes or borders are added. Fields,
+  units, arrows, timestamps, warnings and special track-leg colors are preserved.
+  Native label visibility and overlap behavior remain in use.
+- Classic uses the original aircraft artwork and label styles. Existing track
+  labels are rebuilt when switching interfaces.
 
-Validation: `node --test tests/modern-labels.test.mjs tests/production-package.test.mjs`.
-Checks compare native and Modern label text across the four label modes, ATC
-warnings, missing fields and disabled labels; box-free styling, scaling and
-Classic restoration are also covered. Browser review covered both themes,
-Positron/Dark basemaps, Classic switching and both aircraft renderers, without
-console errors. The revised aircraft and extension labels were also checked
-together on light and dark maps, including Classic restoration.
+There are no new browser runtime dependencies, downloaded fonts or per-aircraft
+image requests. New control icons and silhouettes are original SVG artwork.
+Existing upstream assets and license notices remain unchanged.
 
-Start with `./Start-Preview.ps1`, then open <http://127.0.0.1:5190/?interface=modern>.
-Stop with `./Stop-Preview.ps1`. Uses Node's standard library; no installation or build step.
+## Upstream development workflow
 
-The server binds only to loopback and reads live aircraft, receiver configuration,
-history, and database assets from the Pi at 10.10.2.36. It makes GET requests only.
-The local server does not write to the Pi. The reviewed interface has now been
-promoted separately to production; see PRODUCTION.md for deployment and rollback.
-The Pi must be reachable for live observations; external map tiles require internet.
+The project README documents testing a local checkout with `./install.sh test`.
+Use a separate test installation for that workflow; it installs files and can
+change the selected installation. The optional tools below support additional
+local validation without running the installer.
 
-Classic is the loopback default; Modern is the production default. The review link initially selects Modern; clicking either
-appearance button saves that choice locally and removes the one-time URL override.
-Map location, selections, filters, data-source colors, and keyboard shortcuts use
-the same upstream application in both appearances. A narrow viewport retains the
-upstream map/list switching behavior. The hamburger opens the main menu; sliders
-still open display settings. All replacement control icons are original inline SVGs.
+## Read-only loopback preview
 
-The implementation adds `html/modern.css`, `html/modern.js`, and two references in
-`html/index.html`. The aircraft table adds presentation metadata in `html/script.js`;
-existing map, aircraft, polling, sorting, and receiver behavior is retained.
-The top banner has been removed. The Classic / Modern switch is inside Interface
-appearance, accessed from the Modern toolbar hamburger or the native Classic gear.
-Modern overrides are scoped to `.modern-interface`; source-specific table colors
-and emergency squawk highlights remain under upstream control.
+Requires Node.js with built-in fetch support. Configure an existing tar1090
+base URL explicitly; no receiver address or database revision is assumed.
 
-This checkout is on `codex/modern-interface-preview`. The reviewed build has been
-installed on the Pi. No PR or remote push has been performed.
+PowerShell:
 
-## Map appearance
+```powershell
+./Start-Preview.ps1 -Upstream 'http://receiver.example/tar1090/'
+./Stop-Preview.ps1
+```
 
-Interface appearance also contains a Modern-only Light / Dark theme choice. It
-uses tar1090's existing browser-local `darkMode` preference, so panels, toolbars,
-settings, detail/mouseover cards, and native aircraft-table palettes follow one
-setting. The old Dark Mode checkbox is hidden in Modern to avoid duplicate controls;
-Classic keeps the original checkbox and synchronizes with the same preference.
-Changing the interface theme does not change the basemap or map dimming.
+Other shells:
 
-In Modern, open Display settings from the toolbar hamburger.
-Under Interface appearance, use Map appearance to select Standard (OpenStreetMap),
-Positron, or Dark. Dim map is an independent checkbox. The floating
-comparison panel has been removed. Classic hides the Map appearance section and
-retains the upstream layers control. Changing interface appearance preserves the
-current basemap, camera, and aircraft selection.
+```sh
+TAR1090_PREVIEW_UPSTREAM=http://receiver.example/tar1090/ node preview-server.mjs
+```
 
-The settings section uses tar1090's existing layers and browser-local map preferences and stays
-in sync with the original layers control. No Pi configuration is written. OpenFreeMap
-tiles/styles require internet access and retain provider attribution.
+Open <http://127.0.0.1:5190/?interface=modern>. For full labels, use
+<http://127.0.0.1:5190/?interface=modern&enableLabels&extendedLabels=2>.
+The server binds only to loopback, discovers the receiver database version, and
+makes GET requests for receiver data/configuration/history and database assets.
+It never installs or writes to the receiver. External map tiles require internet.
+`TAR1090_PREVIEW_PORT` can select another local port.
 
-The pre-comparison review checkpoint is commit `109c873`.
+## Validation and assets
 
-## Modern aircraft table
+```sh
+node --test tests/*.test.mjs
+node build-modern-aircraft.mjs
+```
 
-Source colors retain their meaning (including Mode-S purple and MLAT tan), with
-subtle alternating tints and source-colored leading edges. Selection adds a stronger
-tint and an outline; hover uses a thinner outline. Native special-squawk backgrounds
-take precedence over row tinting, including selected emergency rows. Light/Dark
-uses the existing native source palettes. All enabled columns and original cell
-values remain present, with numeric alignment, sort-direction cues, and a visual
-dash for empty cells (valid zeros remain unchanged). Horizontal scrolling and the
-existing column controls remain available. Classic uses the original styling.
+The regression checks cover label text and Classic restoration, Classic-default
+appearance selection, static/worker asset references and preview configuration.
+The atlas builder checks upstream slot IDs and dimensions, then regenerates
+`html/images/modern-aircraft.svg` and the illustrative icon comparison page at
+`/aircraft-icons-preview.html`. That page contains symbols, not live observations.
 
-Verified live sorting in both directions, all enabled column/cell counts, selection
-in both themes, and no browser console errors. A separate temporary synthetic CSS
-sample verified purple/tan distinctions, selection, red 7500/7600/7700 overrides in
-both themes, and unchanged Classic row colors. The sample was removed afterward;
-no live observations were injected or changed.
+Modern files are included in the native installer's `cachebust.list`. The optional
+`build-production.mjs` utility uses that same list to package static assets. Pass
+the installed database directory and an empty output directory explicitly:
 
-## Modern aircraft symbols
+```sh
+node build-production.mjs db-example /path/to/empty-output
+```
 
-Modern overrides 21 upstream shape entries with original vector silhouettes for
-common airliners, regional and business jets, light aircraft, turboprops and
-helicopters. Specialist symbols retain their upstream artwork. Native type
-mapping, dimensions, heading, altitude colors, selection and tracking stay in use.
-Classic selects the original PNG atlas and original SVG paths.
-
-The WebGL renderer uses one static 1376 x 516 SVG atlas (about 118 KB), with the
-untouched specialist slots embedded from the original PNG. No new runtime
-dependencies or per-aircraft image requests are added. The non-WebGL renderer
-uses the same new paths through tar1090's existing SVG cache.
-
-Run `node build-modern-aircraft.mjs` from this directory after editing
-`html/modern-aircraft.js`. The builder checks upstream slot IDs/dimensions and
-generates the atlas plus `/aircraft-icons-preview.html`, a side-by-side review
-sheet. Browser checks covered Modern/Classic switching, both renderers and live
-aircraft selection. This is local preview work; no production files are deployed.
+The package excludes config.js and the comparison page. It does not copy a
+receiver database or deploy anything; the existing configuration and matching
+database must be retained by whoever installs the package. The native installer
+remains the documented installation workflow.
