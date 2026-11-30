@@ -50,13 +50,17 @@
 .modern-interface #layout_container .modern-icon { display:inline-block; }
 .modern-interface #layout_container .buttonText { display:none; }
 .modern-interface #sidebar_container { border-left:1px solid #d3deea; background:#f8fafc; min-width:420px; max-width:65vw; box-shadow:-4px 0 20px #18334a0a; }
-.modern-interface #sidebar_canvas { padding:18px 16px; box-sizing:border-box; }
+.modern-interface #sidebar_canvas { padding:8px 12px; box-sizing:border-box; }
 .modern-interface .infoblock_heading a { color:#255d8c; }
 .modern-interface .infoBlockTitleText { color:#60748a; font-weight:450; font-size:13px; }
-.modern-interface #dump1090_total_ac,.modern-interface #dump1090_message_rate { font-size:23px; font-weight:650; color:#1c3852; letter-spacing:-.7px; }
+.modern-interface #dump1090_total_ac,.modern-interface #dump1090_message_rate { font-size:18px; font-weight:650; color:#1c3852; letter-spacing:-.4px; }
 .modern-interface #dump1090_total_ac_positions { font-weight:650; }
-.modern-interface #sidebar-table > table { padding-bottom:16px; border-bottom:1px solid #dce5ef; margin-bottom:16px; }
-.modern-interface #sidebar-table > table td { padding:4px 0; }
+.modern-interface #sidebar-table > table { padding-bottom:8px; border-bottom:1px solid #dce5ef; margin-bottom:8px; border-spacing:0; }
+.modern-interface #sidebar-table > table td { padding:2px 0; }
+.modern-interface #sidebar-table > table > tbody > tr:has(#shrink_sidebar_button.hidden) { display:none; }
+.modern-interface #sidebar-table > table > tbody > .rSpacer,
+.modern-interface #sidebar-table > table > tbody > .rSpacer td { padding:0; height:0; line-height:0; }
+.modern-interface #sidebar-table > table .infoBlockTitleText:has(#webinterface_link) { font-size:12px; padding-bottom:6px; }
 .modern-interface #planesTable { border-collapse:separate; border-spacing:0 2px; width:100%; font-size:13px; font-variant-numeric:tabular-nums; color:var(--TXTCOLOR2); }
 .modern-interface #planesTable td { padding:8px 7px; }
 .modern-interface #planesTable .aircraft_table_header { background:#e7eef6; color:#4b637b; box-shadow:none; }
@@ -98,11 +102,11 @@
 .modern-interface .ol-zoom-in { margin-bottom:3px !important; }
 .modern-interface #tabs { background:transparent; border:0; padding:0; }
 .modern-interface .ui-widget { font-family:inherit; font-size:14px; }
-.modern-interface .ui-tabs .ui-tabs-nav { display:flex; gap:5px; background:#e8eff6; border:0; border-radius:8px; padding:4px; }
+.modern-interface .ui-tabs .ui-tabs-nav { display:flex; gap:5px; background:#e8eff6; border:0; border-radius:8px; padding:3px; }
 .modern-interface .ui-tabs .ui-tabs-nav li { border:0; background:transparent; border-radius:5px; margin:0; }
 .modern-interface .ui-tabs .ui-tabs-nav li.ui-tabs-active { background:#fff; box-shadow:0 1px 4px #17344c18; }
-.modern-interface .ui-tabs .ui-tabs-nav li a { color:#405b75; padding:9px 12px; font-weight:550; }
-.modern-interface .ui-tabs .ui-tabs-panel { padding:16px 0; color:#1c3046; }
+.modern-interface .ui-tabs .ui-tabs-nav li a { color:#405b75; padding:6px 10px; font-weight:550; }
+.modern-interface .ui-tabs .ui-tabs-panel { padding:10px 0; color:#1c3046; }
 .modern-interface input,.modern-interface select,.modern-interface .formButton,.modern-interface .greyButton { border:1px solid #c9d6e5; border-radius:6px; padding:7px 9px; background:#fff; color:#223d56; font:13px system-ui,sans-serif; height:auto; box-sizing:border-box; }
 .modern-interface .searchInput { width:145px; }
 .modern-interface .formButton { cursor:pointer; }
@@ -111,7 +115,11 @@
 .modern-interface input:focus-visible,.modern-interface button:focus-visible,.modern-interface [role="button"]:focus-visible { outline:3px solid #3d8dcb; outline-offset:2px; }
 /* Keep input focus inside the border so scrolling panels cannot crop it. */
 .modern-interface input:focus,.modern-interface select:focus,.modern-interface textarea:focus { outline:2px solid #3d8dcb; outline-offset:-2px; border-color:#3d8dcb; }
-.modern-interface #search_form,.modern-interface #jump_form { line-height:2.8; }
+.modern-interface #tab-search-table { width:100%; }
+.modern-interface #search_form,.modern-interface #jump_form { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:5px; align-items:center; line-height:1.4; margin:0; }
+.modern-interface #search_form { margin-bottom:8px; }
+.modern-interface #search_form > .infoBlockTitleText,.modern-interface #jump_form > .infoBlockTitleText { grid-column:1 / -1; }
+.modern-interface #search_form > input,.modern-interface #jump_form > input { width:100%; min-width:0; }
 .modern-interface #settings_infoblock { top:80px; left:20px; border:1px solid #cbd8e6; border-radius:14px; box-shadow:0 16px 48px #142c4533; padding:26px; max-height:calc(100% - 115px); box-sizing:border-box; }
 .modern-interface .settingsOptionContainer { padding:7px 0; }
 .modern-interface .settingsText { line-height:1.5; color:#304a62; }
@@ -226,7 +234,7 @@
     .modern-interface #layout_container:has(#selected_infoblock[style*="display: block"]) .ol-scale-line,
     .modern-interface #layout_container:has(#selected_infoblock[style*="display: block"]) #zoomLevel { left:8px !important; }
     .modern-interface #layout_container:has(#selected_infoblock[style*="display: block"]) #replayBar { left:0 !important; }
-    .modern-interface #sidebar_canvas { padding:12px 9px; }
+    .modern-interface #sidebar_canvas { padding:8px 9px; }
     .modern-interface #settings_infoblock { left:8px; right:8px; top:70px; padding:20px 14px; }
     .modern-interface .settingsColumn { display:block; width:auto; }
     .modern-interface #header_side { right:8px; top:10px; }
