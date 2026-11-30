@@ -98,7 +98,7 @@
 .modern-interface #selected_infoblock { width:var(--detail-width) !important; box-sizing:border-box; border-right:1px solid #cfdae7; box-shadow:4px 0 24px #172b4215; overflow:auto; }
 .modern-interface #infoblock-container { padding:16px; box-sizing:border-box; height:auto; min-height:100%; overflow:visible; overflow-wrap:anywhere; }
 .modern-interface #infoblock-container .infoSectionTable { table-layout:fixed; }
-.modern-interface #infoblock-container .modern-detail-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:baseline; gap:4px 12px; padding:4px 0; }
+.modern-interface #infoblock-container .modern-detail-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:baseline; gap:4px 12px; padding:4px 0; border-bottom:1px solid #dce5ef; }
 .modern-interface #infoblock-container .modern-detail-row > .infoHeading { grid-column:1; margin:0; min-width:0; white-space:normal; overflow-wrap:anywhere; line-height:1.5; }
 .modern-interface #infoblock-container .modern-detail-row > .infoData { grid-column:2; float:none; margin:0; min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; line-height:1.5; text-align:right; }
 .modern-interface #infoblock-container .infoData { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
