@@ -987,7 +987,9 @@ PlaneObject.prototype.updateIcon = function() {
     if (!this.markerIcon && !webgl)
         return;
 
-    let styleKey = (webgl ? '' : svgKey) + '!' + labelText + '!' + this.scale;
+    const labelAppearance = labelText ? modernAircraftLabelAppearance(this) : null;
+    let styleKey = (webgl ? '' : svgKey) + '!' + labelText + '!' + this.scale
+        + (labelAppearance ? '!' + labelAppearance.key : '');
 
     if (this.styleKey != styleKey || !this.marker.getStyle()) {
         this.styleKey = styleKey;
@@ -1003,9 +1005,10 @@ PlaneObject.prototype.updateIcon = function() {
                     textAlign: 'left',
                     textBaseline: labels_top ? 'bottom' : 'top',
                     font: labelFont,
-                    offsetX: (this.shape.w *0.5*0.74*this.scale),
+                    offsetX: (this.shape.w *0.5*0.74*this.scale) + (labelAppearance ? 4 * globalScale : 0),
                     offsetY: labels_top ? (this.shape.w *-0.3*0.74*this.scale) : (this.shape.w *0.5*0.74*this.scale),
                     padding: [1, 0, -1, 2],
+                    ...(labelAppearance ? labelAppearance.options : {}),
                 }),
                 zIndex: this.zIndex,
             };

@@ -168,6 +168,7 @@
     function syncTheme(state) {
         const theme = state ? 'dark' : 'light';
         root.dataset.theme = theme;
+        setModernLabelTheme(theme);
         themeSection.querySelectorAll('[data-theme-choice]').forEach(button => {
             button.disabled = false;
             button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme));

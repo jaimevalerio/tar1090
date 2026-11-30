@@ -1,5 +1,27 @@
 # Modern interface preview
 
+## Aircraft label review
+
+The local `codex/modern-aircraft-label-preview` branch adds Modern aircraft map
+labels with a medium-weight system font, clearer line spacing, Light/Dark
+backgrounds, subtle borders and extra separation from the aircraft symbol.
+Selection strengthens the border; emergency squawks receive a red-tinted label.
+The native label formatter and visibility rules remain in use, so all enabled
+fields, routes, units, arrows, missing-value indicators and ATC warnings are kept.
+This does not introduce decluttering or hide overlapping labels in busy traffic.
+
+Review at <http://127.0.0.1:5190/?interface=modern&enableLabels&extendedLabels=2>.
+Theme remains independent of the basemap. Classic restores the original label
+font, fill, outline, background, padding and offsets. Track-history labels use
+the native styling. These label changes have not been deployed to production.
+
+Validation: `node --test tests/modern-labels.test.mjs tests/production-package.test.mjs`.
+Checks compare native and Modern label text across the four label modes, ATC
+warnings, missing fields and disabled labels; theme/selection/scale updates and
+Classic restoration are also covered. Browser review covered both themes,
+Positron/Dark basemaps, Classic switching and both aircraft renderers, without
+console errors.
+
 Start with `./Start-Preview.ps1`, then open <http://127.0.0.1:5190/?interface=modern>.
 Stop with `./Stop-Preview.ps1`. Uses Node's standard library; no installation or build step.
 
