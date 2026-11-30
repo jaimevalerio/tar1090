@@ -44,11 +44,16 @@
     listButton.title = 'Toggle aircraft list';
     listButton.setAttribute('aria-label', 'Toggle aircraft list');
     listButton.setAttribute('aria-pressed', 'false');
+    listButton.disabled = true;
     listButton.innerHTML = svg('multi');
     document.body.append(listButton);
     function toggleList() {
+        if (!loadFinished) return;
         const open = root.classList.toggle('modern-list-open');
+        // CSS visibility alone leaves the native table builder disabled on mobile.
+        toggles.sidebar_visible.toggle(open);
         listButton.setAttribute('aria-pressed', String(open));
+        if (open) refreshFilter();
         requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
     }
     listButton.addEventListener('click', toggleList);
@@ -66,6 +71,7 @@
         comparison.hidden = next !== 'modern';
         themeSection.hidden = next !== 'modern';
         setModernAircraftIcons(next === 'modern');
+        if (next === 'modern' && loadFinished && !mapIsVisible && matchMedia('(max-width:760px)').matches) showMap();
         switches.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.interface === next)));
         if (remember) {
             try { localStorage.setItem(key, next); } catch (_) { /* Still usable without storage. */ }
@@ -112,6 +118,10 @@
     function syncSidebarControls() {
         root.dataset.mapVisible = String(mapContainer.style.display !== 'none');
         const collapsed = sidebarToggle.classList.contains('show_sidebar');
+        if (mode === 'modern' && loadFinished && matchMedia('(max-width:760px)').matches) {
+            root.classList.toggle('modern-list-open', !collapsed);
+            listButton.setAttribute('aria-pressed', String(!collapsed));
+        }
         sidebarToggle.setAttribute('aria-label', collapsed ? 'Show aircraft sidebar' : 'Hide aircraft sidebar');
         sidebarToggle.title = collapsed ? 'Show aircraft sidebar' : 'Hide aircraft sidebar';
         sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
@@ -187,13 +197,13 @@
         document.getElementById('basemap-status').textContent = selected
             ? `${selected.textContent} selected` : 'Custom basemap selected in Layers';
     }
-    // A bounded startup wait; stop once the native asynchronous map is ready.
-    let readyAttempts = 0;
+    // Connect when the native asynchronous map is ready, even after a slow startup.
+    let comparisonConnected = false;
     function connectComparison() {
-        if (!layers_group || !loadFinished) {
-            if (++readyAttempts < 150) setTimeout(connectComparison, 200);
-            return;
-        }
+        if (comparisonConnected) { syncMapButtons(); return; }
+        if (!layers_group || !loadFinished) return;
+        comparisonConnected = true;
+        listButton.disabled = false;
         syncMapButtons();
         // Use the native saved preference and table palettes as the single theme source.
         const nativeDarkMode = toggles.darkMode;
@@ -211,8 +221,9 @@
             });
         });
     }
+    document.addEventListener('tar1090:ready', connectComparison, {once:true});
     connectComparison();
-    document.getElementById('settingsCog').addEventListener('click', syncMapButtons);
+    document.getElementById('settingsCog').addEventListener('click', connectComparison);
     dimInput.addEventListener('change', () => {
         if (loadFinished && toggles.MapDim.state !== dimInput.checked) toggles.MapDim.toggle();
         syncMapButtons();

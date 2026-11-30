@@ -4,18 +4,17 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 const database = process.argv[2];
 if (!/^db-[a-z0-9]+$/.test(database || '')) throw new Error('Pass the installed database directory');
-const out = '.production-release';
+const out = process.argv[3] || '.production-release';
 if (fs.existsSync(out) && fs.readdirSync(out).length) throw new Error('Release directory must be empty; archive or remove the generated directory first');
 fs.mkdirSync(out, {recursive:true});
 fs.cpSync('html', out, {recursive:true, filter: source => !['config.js','aircraft-icons-preview.html'].includes(path.basename(source))});
 const hash = body => crypto.createHash('md5').update(body).digest('hex');
-const atlas = fs.readFileSync(`${out}/images/modern-aircraft.svg`);
-const atlasName = `modern-aircraft_${hash(atlas)}.svg`;
-fs.renameSync(`${out}/images/modern-aircraft.svg`, `${out}/images/${atlasName}`);
-const script = fs.readFileSync(`${out}/script.js`, 'utf8').replaceAll('images/modern-aircraft.svg', `images/${atlasName}`);
-fs.writeFileSync(`${out}/script.js`, script);
 let index = fs.readFileSync(`${out}/index.html`, 'utf8').replace('let databaseFolder = "db2";', `let databaseFolder = "${database}";`);
-for (const name of fs.readdirSync(out).filter(name => /\.(js|css)$/.test(name))) {
+// Match the native installer: hash only index references. Worker URLs inside
+// scripts keep their stable filenames, including jsonWorker.js and geomag2020.js.
+for (const name of fs.readFileSync('cachebust.list','utf8').trim().split(/\r?\n/).filter(Boolean)) {
+    if (name.includes('..') || path.isAbsolute(name)) throw new Error('Invalid cachebust path');
+    if (!index.includes(`"${name}"`) && !index.includes(`'${name}'`)) throw new Error(`Missing index reference: ${name}`);
     const body = fs.readFileSync(`${out}/${name}`);
     const hashed = name.replace(/(\.[^.]+)$/, `_${hash(body)}$1`);
     fs.renameSync(`${out}/${name}`, `${out}/${hashed}`);

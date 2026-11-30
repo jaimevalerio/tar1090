@@ -2405,6 +2405,7 @@ function startPage() {
     }
 
     loadFinished = true;
+    document.dispatchEvent(new Event('tar1090:ready'));
 
     setIntervalTimers();
 
@@ -2478,7 +2479,7 @@ function startPage() {
 
 function aircraftSpriteStyle(source) {
     return {
-        'icon-src': modernAircraftIconsActive && !spritesDataURL && !usp.has('iconTest') ? 'images/modern-aircraft.svg' : source,
+        'icon-src': modernAircraftIconsActive && !spritesDataURL && !usp.has('iconTest') ? modernSpriteSrc : source,
         'icon-color': ['color', ['get','r'], ['get','g'], ['get','b'], 1],
         'icon-size': [glIconSize,glIconSize],
         'icon-offset': ['array',['get','sx'],['get','sy']],

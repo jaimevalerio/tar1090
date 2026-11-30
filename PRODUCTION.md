@@ -28,3 +28,12 @@ then verify the display and end-to-end message reception before promotion.
 Sidebar fixes included: a left-facing reopening chevron, accurate control labels,
 and a visible Show map button when the table fills the display. Classic retains
 its native sidebar controls.
+
+PR review fixes also synchronize the narrow-screen list with the native table
+builder and connect appearance controls to the map-ready event rather than a
+startup timeout. `cachebust.list` now includes the Modern CSS, scripts and atlas
+for both the native installer and production packager. Worker files keep their
+original URLs; packages no longer depend on an older deployment supplying them.
+
+Run `node --test tests/production-package.test.mjs` to validate index/worker asset
+references, hashed Modern assets, configuration exclusions and clean-build guards.
