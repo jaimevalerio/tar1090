@@ -1751,7 +1751,7 @@ PlaneObject.prototype.updateMarker = function(moved) {
     }
     if (icaoType == null && this.squawk == 7777)
         icaoType = 'TWR';
-    let baseMarkerKey = this.category + "_"
+    let baseMarkerKey = modernAircraftIconsActive + "_" + this.category + "_"
         + this.typeDescription + "_" + this.wtc  + "_" + icaoType + '_' + (this.altitude == "ground") + eastbound;
 
     if (!this.shape || this.baseMarkerKey != baseMarkerKey) {
@@ -1766,7 +1766,7 @@ PlaneObject.prototype.updateMarker = function(moved) {
         if (!baseMarker) {
             baseMarker = ['pumpkin', 1];
         }
-        this.shape = shapes[baseMarker[0]];
+        this.shape = (modernAircraftIconsActive && modernAircraftShapes[baseMarker[0]]) || shapes[baseMarker[0]];
         this.baseScale = baseMarker[1] * 0.96;
     }
     this.scale = iconSize * this.baseScale;

@@ -64,6 +64,7 @@
         root.dataset.interface = next;
         comparison.hidden = next !== 'modern';
         themeSection.hidden = next !== 'modern';
+        setModernAircraftIcons(next === 'modern');
         switches.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.interface === next)));
         if (remember) {
             try { localStorage.setItem(key, next); } catch (_) { /* Still usable without storage. */ }

@@ -2476,6 +2476,18 @@ function startPage() {
 //
 //
 
+function aircraftSpriteStyle(source) {
+    return {
+        'icon-src': modernAircraftIconsActive && !spritesDataURL && !usp.has('iconTest') ? 'images/modern-aircraft.svg' : source,
+        'icon-color': ['color', ['get','r'], ['get','g'], ['get','b'], 1],
+        'icon-size': [glIconSize,glIconSize],
+        'icon-offset': ['array',['get','sx'],['get','sy']],
+        'icon-rotation': ['get','rotation'],
+        'icon-rotate-with-view': false,
+        'icon-scale': ['abs',['get','scale']],
+    };
+}
+
 function webglAddLayer() {
     let success = false;
 
@@ -2494,26 +2506,7 @@ function webglAddLayer() {
     }
     //console.log(spriteSrc);
     try {
-        let glStyle = {
-            'icon-src': spriteSrc,
-            'icon-color': [
-                    'color',
-                    [ 'get', 'r' ],
-                    [ 'get', 'g' ],
-                    [ 'get', 'b' ],
-                    1
-            ],
-            'icon-size': [ glIconSize, glIconSize ],
-            'icon-offset': [
-                'array',
-                [ 'get', 'sx' ],
-                [ 'get', 'sy' ]
-            ],
-            'icon-rotation': [ 'get' , 'rotation' ],
-            'icon-rotate-with-view': false,
-            //'icon-scale': [ 'array', ['get', 'scale'], ['get', 'scale'] ],
-            'icon-scale': [ 'abs', ['get', 'scale']],
-        };
+        let glStyle = aircraftSpriteStyle(spriteSrc);
         if (heatmap) {
             glStyle = {
                 'circle-radius': heatmap.radius * globalScale * 1.25,

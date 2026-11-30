@@ -43,8 +43,7 @@ current basemap, camera, and aircraft selection.
 
 The settings section uses tar1090's existing layers and browser-local map preferences and stays
 in sync with the original layers control. No Pi configuration is written. OpenFreeMap
-tiles/styles require internet access and retain provider attribution. Aircraft icons
-are unchanged.
+tiles/styles require internet access and retain provider attribution.
 
 The pre-comparison review checkpoint is commit `109c873`.
 
@@ -64,3 +63,22 @@ in both themes, and no browser console errors. A separate temporary synthetic CS
 sample verified purple/tan distinctions, selection, red 7500/7600/7700 overrides in
 both themes, and unchanged Classic row colors. The sample was removed afterward;
 no live observations were injected or changed.
+
+## Modern aircraft symbols
+
+Modern overrides 21 upstream shape entries with original vector silhouettes for
+common airliners, regional and business jets, light aircraft, turboprops and
+helicopters. Specialist symbols retain their upstream artwork. Native type
+mapping, dimensions, heading, altitude colors, selection and tracking stay in use.
+Classic selects the original PNG atlas and original SVG paths.
+
+The WebGL renderer uses one static 1376 x 516 SVG atlas (about 118 KB), with the
+untouched specialist slots embedded from the original PNG. No new runtime
+dependencies or per-aircraft image requests are added. The non-WebGL renderer
+uses the same new paths through tar1090's existing SVG cache.
+
+Run `node build-modern-aircraft.mjs` from this directory after editing
+`html/modern-aircraft.js`. The builder checks upstream slot IDs/dimensions and
+generates the atlas plus `/aircraft-icons-preview.html`, a side-by-side review
+sheet. Browser checks covered Modern/Classic switching, both renderers and live
+aircraft selection. This is local preview work; no production files are deployed.
