@@ -3,24 +3,27 @@
 ## Aircraft label review
 
 The local `codex/modern-aircraft-label-preview` branch adds Modern aircraft map
-labels with a medium-weight system font, clearer line spacing, Light/Dark
-backgrounds, subtle borders and extra separation from the aircraft symbol.
-Selection strengthens the border; emergency squawks receive a red-tinted label.
+labels and track extensions with a medium-weight system font and clearer line
+spacing. White text and a dark outline remain consistent across interface themes
+and basemaps. There are no label boxes, backgrounds or borders.
 The native label formatter and visibility rules remain in use, so all enabled
 fields, routes, units, arrows, missing-value indicators and ATC warnings are kept.
 This does not introduce decluttering or hide overlapping labels in busy traffic.
 
 Review at <http://127.0.0.1:5190/?interface=modern&enableLabels&extendedLabels=2>.
 Theme remains independent of the basemap. Classic restores the original label
-font, fill, outline, background, padding and offsets. Track-history labels use
-the native styling. These label changes have not been deployed to production.
+font, fill, outline, background, padding and offsets. Track extensions use the
+same Modern font, retaining native timestamps, speed/altitude fields and special
+start/end leg colors. Switching interface rebuilds existing track labels too.
+These label changes have not been deployed to production.
 
 Validation: `node --test tests/modern-labels.test.mjs tests/production-package.test.mjs`.
 Checks compare native and Modern label text across the four label modes, ATC
-warnings, missing fields and disabled labels; theme/selection/scale updates and
+warnings, missing fields and disabled labels; box-free styling, scaling and
 Classic restoration are also covered. Browser review covered both themes,
 Positron/Dark basemaps, Classic switching and both aircraft renderers, without
-console errors.
+console errors. The revised aircraft and extension labels were also checked
+together on light and dark maps, including Classic restoration.
 
 Start with `./Start-Preview.ps1`, then open <http://127.0.0.1:5190/?interface=modern>.
 Stop with `./Stop-Preview.ps1`. Uses Node's standard library; no installation or build step.

@@ -71,6 +71,7 @@
         comparison.hidden = next !== 'modern';
         themeSection.hidden = next !== 'modern';
         setModernAircraftIcons(next === 'modern');
+        if (loadFinished) remakeTrails();
         if (next === 'modern' && loadFinished && !mapIsVisible && matchMedia('(max-width:760px)').matches) showMap();
         switches.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.interface === next)));
         if (remember) {
@@ -168,7 +169,6 @@
     function syncTheme(state) {
         const theme = state ? 'dark' : 'light';
         root.dataset.theme = theme;
-        setModernLabelTheme(theme);
         themeSection.querySelectorAll('[data-theme-choice]').forEach(button => {
             button.disabled = false;
             button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme));

@@ -987,7 +987,7 @@ PlaneObject.prototype.updateIcon = function() {
     if (!this.markerIcon && !webgl)
         return;
 
-    const labelAppearance = labelText ? modernAircraftLabelAppearance(this) : null;
+    const labelAppearance = labelText ? modernAircraftLabelAppearance() : null;
     let styleKey = (webgl ? '' : svgKey) + '!' + labelText + '!' + this.scale
         + (labelAppearance ? '!' + labelAppearance.key : '');
 
@@ -1005,7 +1005,7 @@ PlaneObject.prototype.updateIcon = function() {
                     textAlign: 'left',
                     textBaseline: labels_top ? 'bottom' : 'top',
                     font: labelFont,
-                    offsetX: (this.shape.w *0.5*0.74*this.scale) + (labelAppearance ? 4 * globalScale : 0),
+                    offsetX: (this.shape.w *0.5*0.74*this.scale),
                     offsetY: labels_top ? (this.shape.w *-0.3*0.74*this.scale) : (this.shape.w *0.5*0.74*this.scale),
                     padding: [1, 0, -1, 2],
                     ...(labelAppearance ? labelAppearance.options : {}),
@@ -2082,6 +2082,7 @@ PlaneObject.prototype.updateLines = function() {
                         font: labelFont,
                         offsetX: (otherDiag ? 4 : 8) * globalScale,
                         offsetY: (otherDiag ? -4 : 8) * globalScale,
+                        ...(modernAircraftIconsActive ? {...modernAircraftLabelAppearance().options, fill:fill} : {}),
                     }),
                     image: new ol.style.Circle({
                         radius: 2 * globalScale,

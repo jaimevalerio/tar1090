@@ -49,18 +49,19 @@ test('Modern preserves native text in every label mode, including emergency and 
     context.g.enableLabels=false;assert.equal(render(),undefined,'respect native visibility');
 });
 
-test('theme, selection and font scale update cached styles; Classic is restored exactly',()=>{
+test('Modern uses outlined text without boxes across selection states; Classic is restored exactly',()=>{
     const {context,plane,render}=renderer();
     const native=JSON.stringify(render());
     context.modernAircraftIconsActive=true;
-    const light=render();assert.equal(light.stroke,null);assert.match(light.font,/500 12px\/15px system-ui/);
-    context.setModernLabelTheme('dark');const dark=render();
-    assert.notEqual(dark.fill.options.color,light.fill.options.color);
-    assert.equal(dark.text,light.text);
+    const light=render();assert.match(light.font,/500 12px\/15px system-ui/);
+    assert.equal(light.fill.options.color,'#ffffff');
+    assert.equal(light.stroke.options.color,'rgba(0,0,0,0.8)');
+    assert.equal(light.backgroundFill,null);assert.equal(light.backgroundStroke,null);
     plane.selected=true;const selected=render();
-    assert.notEqual(selected.backgroundStroke.options.color,dark.backgroundStroke.options.color);
+    assert.equal(selected.backgroundFill,null);assert.equal(selected.backgroundStroke,null);
     plane.squawk='7700';const emergency=render();
-    assert.notEqual(emergency.backgroundFill.options.color,selected.backgroundFill.options.color);
+    assert.equal(emergency.backgroundFill,null);assert.equal(emergency.backgroundStroke,null);
+    assert.equal(emergency.fill.options.color,light.fill.options.color);
     context.labelScale=1.5;assert.match(render().font,/18px\/22.5px/);
     context.labelScale=1;plane.selected=false;plane.squawk='1234';
     context.modernAircraftIconsActive=false;
