@@ -33,11 +33,11 @@
     let mode = ['classic', 'modern'].includes(requested) ? requested : saved;
     if (!['classic', 'modern'].includes(mode)) mode = isPreview ? 'classic' : 'modern';
 
-    const bar = document.createElement('header');
-    bar.id = 'interface-bar';
-    bar.innerHTML = `<div class="interface-brand">${svg('plane')}<div><strong>tar1090<span class="brand-divider">/</span><span class="brand-place">Airspace</span></strong><span class="brand-caption">Aircraft radar</span></div>${isPreview ? '<span class="preview-badge">PREVIEW</span>' : ''}</div><div class="interface-actions"><div class="interface-switch" role="group" aria-label="Interface appearance"><button type="button" data-interface="classic" aria-pressed="false">Classic</button><button type="button" data-interface="modern" aria-pressed="false">Modern</button></div><button type="button" id="interface-menu-button" aria-label="Open main menu" aria-expanded="false" aria-controls="interface-menu">${svg('menu')}</button></div><div id="interface-menu" hidden><div class="menu-heading">${isPreview ? 'Appearance preview' : 'Appearance'}</div><p>${isPreview ? 'Live aircraft feed. Production is unchanged.' : 'Live aircraft radar.'}</p><button type="button" id="interface-settings">${svg('sliders')}Display settings</button>${isPreview ? '<a href="http://10.10.2.36/tar1090/" target="_blank" rel="noopener">Open production radar</a>' : ''}</div>`;
-    document.body.prepend(bar);
-
+    const appearanceSwitch = document.createElement('div');
+    appearanceSwitch.className = 'interface-switch';
+    appearanceSwitch.setAttribute('role', 'group');
+    appearanceSwitch.setAttribute('aria-label', 'Interface appearance');
+    appearanceSwitch.innerHTML = '<button type="button" data-interface="classic" aria-pressed="false">Classic</button><button type="button" data-interface="modern" aria-pressed="false">Modern</button>';
     const listButton = document.createElement('button');
     listButton.type = 'button';
     listButton.id = 'interface-list-button';
@@ -45,7 +45,7 @@
     listButton.setAttribute('aria-label', 'Toggle aircraft list');
     listButton.setAttribute('aria-pressed', 'false');
     listButton.innerHTML = svg('multi');
-    document.getElementById('interface-menu-button').before(listButton);
+    document.body.append(listButton);
     function toggleList() {
         const open = root.classList.toggle('modern-list-open');
         listButton.setAttribute('aria-pressed', String(open));
@@ -58,7 +58,7 @@
             toggleList();
         }
     }, true);
-    const switches = [...document.querySelectorAll('[data-interface]')];
+    const switches = [...appearanceSwitch.querySelectorAll('[data-interface]')];
     function apply(next, remember) {
         mode = next;
         root.classList.toggle('modern-interface', next === 'modern');
@@ -77,29 +77,13 @@
         requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
     }
     switches.forEach(button => button.addEventListener('click', () => apply(button.dataset.interface, true)));
-    const menuButton = document.getElementById('interface-menu-button');
-    const menu = document.getElementById('interface-menu');
-    function closeMenu() { menu.hidden = true; menuButton.setAttribute('aria-expanded', 'false'); }
-    menuButton.addEventListener('click', () => {
-        menu.hidden = !menu.hidden;
-        menuButton.setAttribute('aria-expanded', String(!menu.hidden));
-    });
-    document.addEventListener('click', event => { if (!bar.contains(event.target)) closeMenu(); });
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !menu.hidden) { closeMenu(); menuButton.focus(); event.stopPropagation(); }
-    });
-    document.getElementById('interface-settings').addEventListener('click', () => {
-        closeMenu();
-        document.getElementById('settingsCog').click();
-    });
-
     const controls = {
         U: ['shield', 'Military aircraft'], H: ['home', 'Reset map'], T: ['tracks', 'All tracks'],
         RP: ['clock', 'Replay'], L: ['label', 'Aircraft labels'], O: ['text', 'Extended labels'],
         K: ['route', 'Track labels'], B: ['sun', 'Map brightness'], V: ['eye', 'Aircraft in view'],
         M: ['multi', 'Multiple selection'], P: ['clock', 'Persistence'], I: ['target', 'Isolate aircraft'],
         R: ['shuffle', 'Follow random aircraft'], F: ['follow', 'Follow aircraft'],
-        settingsCog: ['sliders', 'Display settings'], toggle_sidebar_button: ['chevron', 'Toggle sidebar'],
+        settingsCog: ['menu', 'Display settings'], toggle_sidebar_button: ['chevron', 'Toggle sidebar'],
         expand_sidebar_button: ['chevron', 'Expand sidebar'], shrink_sidebar_button: ['chevron', 'Show map'],
         settings_close: ['close', 'Close settings'], infoblock_close: ['close', 'Close aircraft details'],
         altitude_chart_button: ['chart', 'Altitude legend'],
@@ -161,7 +145,9 @@
     // Reuse the same toggle inside settings, without requiring a second app or map.
     const settings = document.createElement('div');
     settings.className = 'appearance-setting';
-    settings.innerHTML = '<strong>Interface appearance</strong><p>Choose Classic or Modern using the switch at the top of the page. Your choice is remembered in this browser.</p>';
+    settings.innerHTML = '<strong>Interface appearance</strong><p>Choose your interface. Your choice is remembered in this browser.</p>';
+    settings.append(appearanceSwitch);
+    if (isPreview) settings.insertAdjacentHTML('beforeend', '<p class="theme-description">Local preview</p>');
     document.getElementById('settings_infoblock').prepend(settings);
 
     const themeSection = document.createElement('section');

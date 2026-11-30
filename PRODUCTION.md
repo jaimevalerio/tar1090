@@ -2,11 +2,13 @@
 
 Production URL: http://10.10.2.36/tar1090/
 
+There is no top banner. Open the map toolbar hamburger, then use the Classic / Modern
+choice under Interface appearance. Classic retains its native settings gear.
 Modern is the default on the Pi; Classic remains available and browser preferences
-are remembered. Loopback preview retains its PREVIEW badge and review messaging.
-The Pi version removes review labeling and the redundant production link.
+are remembered. Loopback identifies itself inside settings; production has no review labeling.
 
-Build with `node build-production.mjs db-f12b50a` using an empty generated
+Build with 
+ode build-production.mjs db-f12b50a` using an empty generated
 `.production-release` directory. Confirm the installed database version first.
 The package excludes config.js and the icon review sheet, hashes CSS/JS and the
 Modern atlas, and points index.html at the installed database. Overlay onto a copy
