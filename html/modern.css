@@ -15,7 +15,7 @@
 #interface-list-button { display:none; place-items:center; width:34px; height:38px; padding:0; border:1px solid #40536b; border-radius:8px; background:transparent; color:#e9f2ff; cursor:pointer; }
 #interface-list-button[aria-pressed="true"] { background:#e9f2ff; color:#173450; }
 .modern-icon { width:21px; height:21px; flex:none; pointer-events:none; vertical-align:middle; }
-#interface-menu { position:absolute; top:57px; right:20px; width:260px; padding:18px; background:#fff; color:#172b42; border:1px solid #d7e0eb; border-radius:12px; box-shadow:0 12px 36px #12263a30; }
+#interface-menu { position:absolute; top:57px; right:20px; width:260px; max-width:calc(100vw - 32px); max-height:calc(100vh - 90px); overflow:auto; padding:18px; background:#fff; color:#172b42; border:1px solid #d7e0eb; border-radius:12px; box-shadow:0 12px 36px #12263a30; }
 #interface-menu[hidden] { display:none; }
 .menu-heading { font-size:15px; font-weight:650; }
 #interface-menu p { font-size:13px; line-height:1.6; color:#52647a; margin:6px 0 15px; }
@@ -25,15 +25,17 @@
 #layout_container .modern-icon { display:none; }
 .appearance-setting { padding:8px 0 18px; max-width:400px; font:14px/1.5 system-ui,sans-serif; }
 .appearance-setting p { margin:6px 0 0; }
-#basemap-comparison { position:absolute; top:16px; left:16px; z-index:10; box-sizing:border-box; width:276px; padding:12px; border:1px solid #cbd8e6; border-radius:12px; background:#f8fafcf5; color:#1c3046; box-shadow:0 3px 15px #10273b26; font:13px/1.4 system-ui,sans-serif; }
-.basemap-caption { color:#60748a; font-size:10px; font-weight:700; letter-spacing:1.2px; margin-bottom:7px; }
+#basemap-comparison { padding:14px 0 5px; margin:0 0 8px; border-top:1px solid #dce5ef; border-bottom:1px solid #dce5ef; font:13px/1.4 system-ui,sans-serif; }
+#basemap-comparison[hidden] { display:none; }
+.basemap-caption { color:#37536f; font-size:14px; font-weight:650; margin:0 0 10px; }
 .basemap-options { display:flex; gap:4px; }
-.basemap-options button { flex:1; background:#e9eff6; color:#37536f; border:1px solid transparent; border-radius:6px; font:500 13px system-ui,sans-serif; padding:8px; cursor:pointer; }
-.basemap-options button[aria-pressed="true"] { background:#245f93; color:white; }
-.basemap-options button:focus-visible { outline:2px solid #3d8dcb; outline-offset:-2px; }
-#basemap-status { font-size:11px; color:#536b81; margin:8px 0 0; }
-#layout_container:has(#selected_infoblock[style*="display: block"]) #basemap-comparison { left:calc(220px * var(--SCALE) + 16px); }
-.modern-interface #layout_container:has(#selected_infoblock[style*="display: block"]) #basemap-comparison { left:calc(var(--detail-width) + 16px); }
+#interface-menu .basemap-options button { display:block; flex:1; width:auto; background:#e9eff6; color:#37536f; border:1px solid transparent; border-radius:6px; font:500 13px system-ui,sans-serif; padding:8px 6px; text-align:center; cursor:pointer; }
+#interface-menu .basemap-options button[aria-pressed="true"] { background:#245f93; color:white; }
+#interface-menu .basemap-options button:focus-visible { outline:2px solid #3d8dcb; outline-offset:-2px; }
+#interface-menu .basemap-options button:disabled { opacity:.5; cursor:wait; }
+#interface-menu #basemap-status { font-size:12px; color:#536b81; margin:8px 0; }
+.map-dim-option { display:flex; align-items:center; gap:8px; margin:12px 0 0; font-size:14px; cursor:pointer; }
+.map-dim-option input { accent-color:#245f93; width:16px; height:16px; }
 
 .modern-interface { --BGCOLOR1:#f8fafc !important; --BGCOLOR2:#e9eff6 !important; --ACCENT:#245f93 !important; --TXTCOLOR1:#245f93 !important; --TXTCOLOR3:#61758a !important; --FS2:14px !important; --FS3:18px !important; }
 .modern-interface body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:#f8fafc; color:#1c3046; }
@@ -120,7 +122,6 @@
 .modern-interface .sectionTitle { border-radius:5px; background:#254d70; }
 .modern-interface #altitude_chart_button { background-image:none; background-color:#f8fafc; color:#315976; border:1px solid #cbd8e6; border-radius:6px; min-width:28px; min-height:28px; }
 @media (max-width:760px) {
-    #basemap-comparison,.modern-interface #layout_container:has(#selected_infoblock[style*="display: block"]) #basemap-comparison,#layout_container:has(#selected_infoblock[style*="display: block"]) #basemap-comparison { top:78px; left:10px; width:244px; padding:9px; }
     #interface-bar { height:58px; padding:0 12px; }
     #layout_container { height:calc(100% - 58px); }
     .interface-brand,.interface-actions { gap:8px; }

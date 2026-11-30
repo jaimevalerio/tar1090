@@ -62,6 +62,7 @@
         mode = next;
         root.classList.toggle('modern-interface', next === 'modern');
         root.dataset.interface = next;
+        comparison.hidden = next !== 'modern';
         switches.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.interface === next)));
         if (remember) {
             try { localStorage.setItem(key, next); } catch (_) { /* Still usable without storage. */ }
@@ -79,6 +80,7 @@
     menuButton.addEventListener('click', () => {
         menu.hidden = !menu.hidden;
         menuButton.setAttribute('aria-expanded', String(!menu.hidden));
+        if (!menu.hidden) syncMapButtons();
     });
     document.addEventListener('click', event => { if (!bar.contains(event.target)) closeMenu(); });
     document.addEventListener('keydown', event => {
@@ -146,30 +148,21 @@
 
     const comparison = document.createElement('section');
     comparison.id = 'basemap-comparison';
-    comparison.setAttribute('aria-label', 'Map style comparison');
-    comparison.innerHTML = '<div class="basemap-caption">MAP STYLE</div><div class="basemap-options" role="group" aria-label="Preview map style"><button type="button" data-basemap="original" aria-pressed="true">Original</button><button type="button" data-basemap="OpenFreeMapPositron" aria-pressed="false">Positron</button><button type="button" data-basemap="OpenFreeMapDark" aria-pressed="false">Dark</button></div><p id="basemap-status" aria-live="polite">Switch styles at the same position and zoom.</p>';
-    document.getElementById('map_container').append(comparison);
-    let originalMap = null;
-    let originalDim = null;
-    const baselineKey = 'tar1090.comparisonBaseline';
-    try {
-        const baseline = JSON.parse(sessionStorage.getItem(baselineKey));
-        if (baseline && typeof baseline.map === 'string' && typeof baseline.dim === 'boolean') {
-            originalMap = baseline.map;
-            originalDim = baseline.dim;
-        }
-    } catch (_) { /* Comparison also works when storage is unavailable. */ }
-    function captureBaseline() {
-        if (originalMap !== null) return;
-        originalMap = ['OpenFreeMapPositron', 'OpenFreeMapDark'].includes(MapType_tar1090) ? 'osm' : MapType_tar1090;
-        originalDim = toggles.MapDim.state;
-        try { sessionStorage.setItem(baselineKey, JSON.stringify({ map:originalMap, dim:originalDim })); } catch (_) { /* Optional. */ }
-    }
+    comparison.setAttribute('aria-label', 'Map appearance');
+    comparison.innerHTML = '<h2 class="basemap-caption">Map appearance</h2><div class="basemap-options" role="group" aria-label="Basemap"><button type="button" data-basemap="osm" aria-pressed="false" disabled>Standard</button><button type="button" data-basemap="OpenFreeMapPositron" aria-pressed="false" disabled>Positron</button><button type="button" data-basemap="OpenFreeMapDark" aria-pressed="false" disabled>Dark</button></div><label class="map-dim-option"><input id="menu-map-dim" type="checkbox" disabled> Dim map</label><p id="basemap-status" aria-live="polite">Loading map controls…</p>';
+    document.getElementById('interface-settings').before(comparison);
+    const dimInput = comparison.querySelector('#menu-map-dim');
     function syncMapButtons() {
-        const current = MapType_tar1090 === originalMap ? 'original' : MapType_tar1090;
+        if (!layers_group || !loadFinished) return;
         comparison.querySelectorAll('[data-basemap]').forEach(item => {
-            item.setAttribute('aria-pressed', String(item.dataset.basemap === current));
+            item.disabled = false;
+            item.setAttribute('aria-pressed', String(item.dataset.basemap === MapType_tar1090));
         });
+        dimInput.disabled = false;
+        dimInput.checked = toggles.MapDim.state;
+        const selected = comparison.querySelector('[aria-pressed="true"]');
+        document.getElementById('basemap-status').textContent = selected
+            ? `${selected.textContent} selected` : 'Custom basemap selected in Layers';
     }
     // A bounded startup wait; stop once the native asynchronous map is ready.
     let readyAttempts = 0;
@@ -178,7 +171,6 @@
             if (++readyAttempts < 150) setTimeout(connectComparison, 200);
             return;
         }
-        captureBaseline();
         syncMapButtons();
         ol.control.LayerSwitcher.forEachRecursive(layers_group, layer => {
             if (layer.get('type') === 'base') layer.on('change:visible', () => {
@@ -187,6 +179,10 @@
         });
     }
     connectComparison();
+    dimInput.addEventListener('change', () => {
+        if (loadFinished && toggles.MapDim.state !== dimInput.checked) toggles.MapDim.toggle();
+        syncMapButtons();
+    });
     comparison.addEventListener('click', event => {
         const button = event.target.closest('[data-basemap]');
         if (!button) return;
@@ -195,8 +191,7 @@
             status.textContent = 'Map is starting. Please try again in a moment.';
             return;
         }
-        captureBaseline();
-        const name = button.dataset.basemap === 'original' ? originalMap : button.dataset.basemap;
+        const name = button.dataset.basemap;
         const bases = [];
         ol.control.LayerSwitcher.forEachRecursive(layers_group, layer => {
             if (layer.get('type') === 'base') bases.push(layer);
@@ -206,14 +201,7 @@
         // Native visibility listeners load the style and keep the layer menu in sync.
         bases.forEach(layer => { if (layer !== selected) layer.setVisible(false); });
         selected.setVisible(true);
-        const desiredDim = button.dataset.basemap === 'original' ? originalDim : false;
-        if (toggles.MapDim.state !== desiredDim) toggles.MapDim.toggle();
-        comparison.querySelectorAll('[data-basemap]').forEach(item => {
-            item.setAttribute('aria-pressed', String(item === button));
-        });
-        status.textContent = button.dataset.basemap === 'original'
-            ? 'Original map and dimming restored.'
-            : `${button.textContent} · dimming off for comparison`;
+        syncMapButtons();
     });
     apply(mode, false);
 })();
