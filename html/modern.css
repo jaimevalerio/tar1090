@@ -25,6 +25,15 @@
 #layout_container .modern-icon { display:none; }
 .appearance-setting { padding:8px 0 18px; max-width:400px; font:14px/1.5 system-ui,sans-serif; }
 .appearance-setting p { margin:6px 0 0; }
+#basemap-comparison { position:absolute; top:16px; left:16px; z-index:10; box-sizing:border-box; width:276px; padding:12px; border:1px solid #cbd8e6; border-radius:12px; background:#f8fafcf5; color:#1c3046; box-shadow:0 3px 15px #10273b26; font:13px/1.4 system-ui,sans-serif; }
+.basemap-caption { color:#60748a; font-size:10px; font-weight:700; letter-spacing:1.2px; margin-bottom:7px; }
+.basemap-options { display:flex; gap:4px; }
+.basemap-options button { flex:1; background:#e9eff6; color:#37536f; border:1px solid transparent; border-radius:6px; font:500 13px system-ui,sans-serif; padding:8px; cursor:pointer; }
+.basemap-options button[aria-pressed="true"] { background:#245f93; color:white; }
+.basemap-options button:focus-visible { outline:2px solid #3d8dcb; outline-offset:-2px; }
+#basemap-status { font-size:11px; color:#536b81; margin:8px 0 0; }
+#layout_container:has(#selected_infoblock[style*="display: block"]) #basemap-comparison { left:calc(220px * var(--SCALE) + 16px); }
+.modern-interface #layout_container:has(#selected_infoblock[style*="display: block"]) #basemap-comparison { left:calc(var(--detail-width) + 16px); }
 
 .modern-interface { --BGCOLOR1:#f8fafc !important; --BGCOLOR2:#e9eff6 !important; --ACCENT:#245f93 !important; --TXTCOLOR1:#245f93 !important; --TXTCOLOR3:#61758a !important; --FS2:14px !important; --FS3:18px !important; }
 .modern-interface body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:#f8fafc; color:#1c3046; }
@@ -111,6 +120,7 @@
 .modern-interface .sectionTitle { border-radius:5px; background:#254d70; }
 .modern-interface #altitude_chart_button { background-image:none; background-color:#f8fafc; color:#315976; border:1px solid #cbd8e6; border-radius:6px; min-width:28px; min-height:28px; }
 @media (max-width:760px) {
+    #basemap-comparison,.modern-interface #layout_container:has(#selected_infoblock[style*="display: block"]) #basemap-comparison,#layout_container:has(#selected_infoblock[style*="display: block"]) #basemap-comparison { top:78px; left:10px; width:244px; padding:9px; }
     #interface-bar { height:58px; padding:0 12px; }
     #layout_container { height:calc(100% - 58px); }
     .interface-brand,.interface-actions { gap:8px; }

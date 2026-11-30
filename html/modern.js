@@ -143,5 +143,77 @@
     settings.className = 'appearance-setting';
     settings.innerHTML = '<strong>Interface appearance</strong><p>Choose Classic or Modern using the switch at the top of the page. Your choice is remembered in this browser.</p>';
     document.getElementById('settings_infoblock').prepend(settings);
+
+    const comparison = document.createElement('section');
+    comparison.id = 'basemap-comparison';
+    comparison.setAttribute('aria-label', 'Map style comparison');
+    comparison.innerHTML = '<div class="basemap-caption">MAP STYLE</div><div class="basemap-options" role="group" aria-label="Preview map style"><button type="button" data-basemap="original" aria-pressed="true">Original</button><button type="button" data-basemap="OpenFreeMapPositron" aria-pressed="false">Positron</button><button type="button" data-basemap="OpenFreeMapDark" aria-pressed="false">Dark</button></div><p id="basemap-status" aria-live="polite">Switch styles at the same position and zoom.</p>';
+    document.getElementById('map_container').append(comparison);
+    let originalMap = null;
+    let originalDim = null;
+    const baselineKey = 'tar1090.comparisonBaseline';
+    try {
+        const baseline = JSON.parse(sessionStorage.getItem(baselineKey));
+        if (baseline && typeof baseline.map === 'string' && typeof baseline.dim === 'boolean') {
+            originalMap = baseline.map;
+            originalDim = baseline.dim;
+        }
+    } catch (_) { /* Comparison also works when storage is unavailable. */ }
+    function captureBaseline() {
+        if (originalMap !== null) return;
+        originalMap = ['OpenFreeMapPositron', 'OpenFreeMapDark'].includes(MapType_tar1090) ? 'osm' : MapType_tar1090;
+        originalDim = toggles.MapDim.state;
+        try { sessionStorage.setItem(baselineKey, JSON.stringify({ map:originalMap, dim:originalDim })); } catch (_) { /* Optional. */ }
+    }
+    function syncMapButtons() {
+        const current = MapType_tar1090 === originalMap ? 'original' : MapType_tar1090;
+        comparison.querySelectorAll('[data-basemap]').forEach(item => {
+            item.setAttribute('aria-pressed', String(item.dataset.basemap === current));
+        });
+    }
+    // A bounded startup wait; stop once the native asynchronous map is ready.
+    let readyAttempts = 0;
+    function connectComparison() {
+        if (!layers_group || !loadFinished) {
+            if (++readyAttempts < 150) setTimeout(connectComparison, 200);
+            return;
+        }
+        captureBaseline();
+        syncMapButtons();
+        ol.control.LayerSwitcher.forEachRecursive(layers_group, layer => {
+            if (layer.get('type') === 'base') layer.on('change:visible', () => {
+                if (layer.getVisible()) syncMapButtons();
+            });
+        });
+    }
+    connectComparison();
+    comparison.addEventListener('click', event => {
+        const button = event.target.closest('[data-basemap]');
+        if (!button) return;
+        const status = document.getElementById('basemap-status');
+        if (!layers_group || !loadFinished) {
+            status.textContent = 'Map is starting. Please try again in a moment.';
+            return;
+        }
+        captureBaseline();
+        const name = button.dataset.basemap === 'original' ? originalMap : button.dataset.basemap;
+        const bases = [];
+        ol.control.LayerSwitcher.forEachRecursive(layers_group, layer => {
+            if (layer.get('type') === 'base') bases.push(layer);
+        });
+        const selected = bases.find(layer => layer.get('name') === name);
+        if (!selected) { status.textContent = 'This map style is unavailable.'; return; }
+        // Native visibility listeners load the style and keep the layer menu in sync.
+        bases.forEach(layer => { if (layer !== selected) layer.setVisible(false); });
+        selected.setVisible(true);
+        const desiredDim = button.dataset.basemap === 'original' ? originalDim : false;
+        if (toggles.MapDim.state !== desiredDim) toggles.MapDim.toggle();
+        comparison.querySelectorAll('[data-basemap]').forEach(item => {
+            item.setAttribute('aria-pressed', String(item === button));
+        });
+        status.textContent = button.dataset.basemap === 'original'
+            ? 'Original map and dimming restored.'
+            : `${button.textContent} · dimming off for comparison`;
+    });
     apply(mode, false);
 })();

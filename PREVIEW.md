@@ -23,3 +23,15 @@ and emergency squawk highlights remain under upstream control.
 
 This checkout is a review prototype on `codex/modern-interface-preview`.
 No PR, production installation, or remote push has been performed.
+
+## Map comparison
+
+The on-map Original / Positron / Dark controls use tar1090's existing OpenFreeMap
+vector layers. Switching retains the current camera, aircraft selection, and feed.
+Positron and Dark turn map dimming off to show the actual provider style; Original
+restores the layer and dimming state captured on the first click in that session.
+The normal layer selector remains available. Choices use the existing browser-local
+map preference; no Pi configuration is written. OpenFreeMap tiles/styles require
+internet access and retain the provider's attribution. Aircraft icons are unchanged.
+
+The pre-comparison review checkpoint is commit `109c873`.
