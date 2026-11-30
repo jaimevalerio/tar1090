@@ -57,7 +57,9 @@
 .modern-interface #dump1090_total_ac_positions { font-weight:650; }
 .modern-interface #sidebar-table > table { padding-bottom:8px; border-bottom:1px solid #dce5ef; margin-bottom:8px; border-spacing:0; }
 .modern-interface #sidebar-table > table td { padding:2px 0; }
-.modern-interface #sidebar-table > table > tbody > tr:has(#shrink_sidebar_button.hidden) { display:none; }
+.modern-interface #sidebar-table > table > tbody > tr:has(#shrink_sidebar_button) { display:none; }
+.modern-interface[data-map-visible="false"] #sidebar-table > table > tbody > tr:has(#shrink_sidebar_button) { display:table-row; }
+.modern-interface[data-map-visible="false"] #sidebar_container { max-width:100%; }
 .modern-interface #sidebar-table > table > tbody > .rSpacer,
 .modern-interface #sidebar-table > table > tbody > .rSpacer td { padding:0; height:0; line-height:0; }
 .modern-interface #sidebar-table > table .infoBlockTitleText:has(#webinterface_link) { font-size:12px; padding-bottom:6px; }
@@ -91,7 +93,11 @@
 .modern-interface #header_side .activeButton,.modern-interface #header_top .activeButton { background:#d9eaff; color:#15598e; box-shadow:inset 0 0 0 1px #b8d5f4; }
 .modern-interface .buttonSpacer { margin:2px 4px; width:26px; border-top:1px solid #dce5ef; }
 .modern-interface #toggle_sidebar_button.show_sidebar .modern-icon { transform:rotate(180deg); }
-.modern-interface #shrink_sidebar_button .modern-icon { transform:rotate(180deg); }
+.modern-interface #toggle_sidebar_button.show_sidebar,.modern-interface #expand_sidebar_button { transform:none; }
+.modern-interface #expand_sidebar_button .modern-icon { transform:rotate(180deg); }
+.modern-map-label { display:none; }
+.modern-interface[data-map-visible="false"] #shrink_sidebar_button { display:inline-flex; width:auto; gap:6px; padding:0 10px; }
+.modern-interface #shrink_sidebar_button .modern-map-label { display:inline; }
 .modern-interface .sidebar_button.hidden { display:none; }
 .modern-interface #splitter { background:none; width:5px; height:100%; top:0; }
 .modern-interface #splitter:hover { background:#8dbce1; }

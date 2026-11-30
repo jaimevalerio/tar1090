@@ -1,0 +1,29 @@
+# Modern production interface
+
+Production URL: http://10.10.2.36/tar1090/
+
+Modern is the default on the Pi; Classic remains available and browser preferences
+are remembered. Loopback preview retains its PREVIEW badge and review messaging.
+The Pi version removes review labeling and the redundant production link.
+
+Build with `node build-production.mjs db-f12b50a` using an empty generated
+`.production-release` directory. Confirm the installed database version first.
+The package excludes config.js and the icon review sheet, hashes CSS/JS and the
+Modern atlas, and points index.html at the installed database. Overlay onto a copy
+of the existing production HTML directory to retain its configuration, database,
+version metadata and supporting assets.
+
+November 30 deployment rollback directory:
+`/usr/local/share/tar1090/html-before-modern-20261130`
+
+To restore that version, rename the current html directory to a new backup name,
+then rename the rollback directory to html. No service restart is needed for static
+assets. Keep readsb, tar1090, RabbitMQ publisher and receiver running.
+
+The upstream installer can overwrite this custom interface. Future updates should
+merge upstream changes into this branch, rebuild and stage the static release,
+then verify the display and end-to-end message reception before promotion.
+
+Sidebar fixes included: a left-facing reopening chevron, accurate control labels,
+and a visible Show map button when the table fills the display. Classic retains
+its native sidebar controls.

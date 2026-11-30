@@ -26,15 +26,16 @@
     };
     const svg = name => `<svg class="modern-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[name]}</svg>`;
     const root = document.documentElement;
-    let saved = 'classic';
+    const isPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+    let saved = isPreview ? 'classic' : 'modern';
     try { saved = localStorage.getItem(key) || saved; } catch (_) { /* Private browsing. */ }
     const requested = new URLSearchParams(location.search).get('interface');
     let mode = ['classic', 'modern'].includes(requested) ? requested : saved;
-    if (!['classic', 'modern'].includes(mode)) mode = 'classic';
+    if (!['classic', 'modern'].includes(mode)) mode = isPreview ? 'classic' : 'modern';
 
     const bar = document.createElement('header');
     bar.id = 'interface-bar';
-    bar.innerHTML = `<div class="interface-brand">${svg('plane')}<div><strong>tar1090<span class="brand-divider">/</span><span class="brand-place">Airspace</span></strong><span class="brand-caption">Aircraft radar</span></div><span class="preview-badge">PREVIEW</span></div><div class="interface-actions"><div class="interface-switch" role="group" aria-label="Interface appearance"><button type="button" data-interface="classic" aria-pressed="false">Classic</button><button type="button" data-interface="modern" aria-pressed="false">Modern</button></div><button type="button" id="interface-menu-button" aria-label="Open main menu" aria-expanded="false" aria-controls="interface-menu">${svg('menu')}</button></div><div id="interface-menu" hidden><div class="menu-heading">Appearance preview</div><p>Live aircraft feed. Production is unchanged.</p><button type="button" id="interface-settings">${svg('sliders')}Display settings</button><a href="http://10.10.2.36/tar1090/" target="_blank" rel="noopener">Open production radar</a></div>`;
+    bar.innerHTML = `<div class="interface-brand">${svg('plane')}<div><strong>tar1090<span class="brand-divider">/</span><span class="brand-place">Airspace</span></strong><span class="brand-caption">Aircraft radar</span></div>${isPreview ? '<span class="preview-badge">PREVIEW</span>' : ''}</div><div class="interface-actions"><div class="interface-switch" role="group" aria-label="Interface appearance"><button type="button" data-interface="classic" aria-pressed="false">Classic</button><button type="button" data-interface="modern" aria-pressed="false">Modern</button></div><button type="button" id="interface-menu-button" aria-label="Open main menu" aria-expanded="false" aria-controls="interface-menu">${svg('menu')}</button></div><div id="interface-menu" hidden><div class="menu-heading">${isPreview ? 'Appearance preview' : 'Appearance'}</div><p>${isPreview ? 'Live aircraft feed. Production is unchanged.' : 'Live aircraft radar.'}</p><button type="button" id="interface-settings">${svg('sliders')}Display settings</button>${isPreview ? '<a href="http://10.10.2.36/tar1090/" target="_blank" rel="noopener">Open production radar</a>' : ''}</div>`;
     document.body.prepend(bar);
 
     const listButton = document.createElement('button');
@@ -119,6 +120,22 @@
             });
         }
     }
+    // Follow native sidebar actions, including keyboard shortcuts and restored state.
+    const mapContainer = document.getElementById('map_container');
+    const sidebarToggle = document.getElementById('toggle_sidebar_button');
+    const returnToMap = document.getElementById('shrink_sidebar_button');
+    returnToMap.insertAdjacentHTML('beforeend', '<span class="modern-map-label">Show map</span>');
+    function syncSidebarControls() {
+        root.dataset.mapVisible = String(mapContainer.style.display !== 'none');
+        const collapsed = sidebarToggle.classList.contains('show_sidebar');
+        sidebarToggle.setAttribute('aria-label', collapsed ? 'Show aircraft sidebar' : 'Hide aircraft sidebar');
+        sidebarToggle.title = collapsed ? 'Show aircraft sidebar' : 'Hide aircraft sidebar';
+        sidebarToggle.setAttribute('aria-expanded', String(!collapsed));
+    }
+    const sidebarObserver = new MutationObserver(syncSidebarControls);
+    sidebarObserver.observe(mapContainer, {attributes:true, attributeFilter:['style']});
+    sidebarObserver.observe(sidebarToggle, {attributes:true, attributeFilter:['class']});
+    syncSidebarControls();
     // OpenLayers creates its controls asynchronously. Decorate once, then stop observing.
     function decorateLayers() {
         const button = document.querySelector('.layer-switcher > button');

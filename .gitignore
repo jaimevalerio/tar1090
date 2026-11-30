@@ -365,3 +365,5 @@ MigrationBackup/
 FodyWeavers.xsd
 /.preview.pid
 /.preview.*.log
+/.production-release/
+/.production-release.tar
