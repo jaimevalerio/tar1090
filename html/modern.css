@@ -117,6 +117,7 @@
 .modern-interface .infoData { font-variant-numeric:tabular-nums; color:#183951; font-weight:550; }
 .modern-interface .identLarge { font-size:22px; letter-spacing:-.6px; }
 .modern-interface #highlighted_infoblock { border:1px solid #cfdae7; border-radius:10px; box-shadow:0 6px 24px #172b4226; }
+.modern-interface #highlighted_infoblock .infoBlockSection > div:has(> .infoData) { display:flow-root; padding:4px 0; border-bottom:1px solid #dce5ef; }
 .modern-interface .legend { gap:4px; font-size:12px; padding-top:18px; }
 .modern-interface .legendTitle { border-radius:4px; padding:2px 6px; }
 .modern-interface .sectionTitle { border-radius:5px; background:#254d70; }
