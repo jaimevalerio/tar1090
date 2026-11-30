@@ -37,3 +37,17 @@ original URLs; packages no longer depend on an older deployment supplying them.
 
 Run `node --test tests/production-package.test.mjs` to validate index/worker asset
 references, hashed Modern assets, configuration exclusions and clean-build guards.
+
+## Aircraft label release
+
+The approved Modern aircraft labels and track extensions share a medium-weight
+system font with white text and a dark outline on all basemaps. Label boxes,
+backgrounds and borders are removed. Native text, field visibility, timestamps,
+units, warnings and special track-leg colors are retained. Classic restores the
+original font and label presentation, including existing track extensions.
+
+The prior production release is retained at
+`/usr/local/share/tar1090/html-before-labels-20261130` for rollback.
+Run `node --test tests/modern-labels.test.mjs tests/production-package.test.mjs`
+before packaging. The label tests cover unchanged text in all native modes,
+ATC warnings, missing fields, disabled labels, scaling and Classic restoration.

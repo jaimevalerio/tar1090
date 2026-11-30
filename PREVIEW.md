@@ -2,7 +2,7 @@
 
 ## Aircraft label review
 
-The local `codex/modern-aircraft-label-preview` branch adds Modern aircraft map
+The reviewed aircraft-label changes add Modern aircraft map
 labels and track extensions with a medium-weight system font and clearer line
 spacing. White text and a dark outline remain consistent across interface themes
 and basemaps. There are no label boxes, backgrounds or borders.
@@ -15,7 +15,7 @@ Theme remains independent of the basemap. Classic restores the original label
 font, fill, outline, background, padding and offsets. Track extensions use the
 same Modern font, retaining native timestamps, speed/altitude fields and special
 start/end leg colors. Switching interface rebuilds existing track labels too.
-These label changes have not been deployed to production.
+The approved label styling is included in the production release and draft PR.
 
 Validation: `node --test tests/modern-labels.test.mjs tests/production-package.test.mjs`.
 Checks compare native and Modern label text across the four label modes, ATC
