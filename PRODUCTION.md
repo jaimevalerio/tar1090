@@ -7,8 +7,7 @@ choice under Interface appearance. Classic retains its native settings gear.
 Modern is the default on the Pi; Classic remains available and browser preferences
 are remembered. Loopback identifies itself inside settings; production has no review labeling.
 
-Build with 
-ode build-production.mjs db-f12b50a` using an empty generated
+Build with `node build-production.mjs db-f12b50a` using an empty generated
 `.production-release` directory. Confirm the installed database version first.
 The package excludes config.js and the icon review sheet, hashes CSS/JS and the
 Modern atlas, and points index.html at the installed database. Overlay onto a copy

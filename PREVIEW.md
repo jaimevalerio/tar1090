@@ -5,10 +5,11 @@ Stop with `./Stop-Preview.ps1`. Uses Node's standard library; no installation or
 
 The server binds only to loopback and reads live aircraft, receiver configuration,
 history, and database assets from the Pi at 10.10.2.36. It makes GET requests only.
-The production Pi installation and the ADS-B publisher/receiver are unchanged.
+The local server does not write to the Pi. The reviewed interface has now been
+promoted separately to production; see PRODUCTION.md for deployment and rollback.
 The Pi must be reachable for live observations; external map tiles require internet.
 
-Classic is the default. The review link initially selects Modern; clicking either
+Classic is the loopback default; Modern is the production default. The review link initially selects Modern; clicking either
 appearance button saves that choice locally and removes the one-time URL override.
 Map location, selections, filters, data-source colors, and keyboard shortcuts use
 the same upstream application in both appearances. A narrow viewport retains the
@@ -18,12 +19,13 @@ still open display settings. All replacement control icons are original inline S
 The implementation adds `html/modern.css`, `html/modern.js`, and two references in
 `html/index.html`. The aircraft table adds presentation metadata in `html/script.js`;
 existing map, aircraft, polling, sorting, and receiver behavior is retained.
-The top appearance/review bar remains in Classic so switching back is always possible.
+The top banner has been removed. The Classic / Modern switch is inside Interface
+appearance, accessed from the Modern toolbar hamburger or the native Classic gear.
 Modern overrides are scoped to `.modern-interface`; source-specific table colors
 and emergency squawk highlights remain under upstream control.
 
-This checkout is a review prototype on `codex/modern-interface-preview`.
-No PR, production installation, or remote push has been performed.
+This checkout is on `codex/modern-interface-preview`. The reviewed build has been
+installed on the Pi. No PR or remote push has been performed.
 
 ## Map appearance
 
@@ -34,7 +36,7 @@ setting. The old Dark Mode checkbox is hidden in Modern to avoid duplicate contr
 Classic keeps the original checkbox and synchronizes with the same preference.
 Changing the interface theme does not change the basemap or map dimming.
 
-In Modern, open Display settings from the hamburger menu or sliders control.
+In Modern, open Display settings from the toolbar hamburger.
 Under Interface appearance, use Map appearance to select Standard (OpenStreetMap),
 Positron, or Dark. Dim map is an independent checkbox. The floating
 comparison panel has been removed. Classic hides the Map appearance section and
